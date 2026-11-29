@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/admin"
 import { rankRecommendations, type RecommendationItem } from "@/lib/recommendationEngine"
+import { withoutUnavailableProductImages } from "@/lib/product-images"
 
 export async function GET(
   request: Request,
@@ -77,10 +78,10 @@ export async function GET(
     const { data: sameState } = sameStateQuery
 
     return NextResponse.json({
-      product,
+      product: withoutUnavailableProductImages(product),
       reviews: reviews || [],
-      relatedProducts: related || [],
-      sameStateProducts: sameState || [],
+      relatedProducts: (related || []).map(withoutUnavailableProductImages),
+      sameStateProducts: (sameState || []).map(withoutUnavailableProductImages),
       variants: variants || [],
       questions: questions || [],
     })

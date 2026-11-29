@@ -10,6 +10,7 @@ import { CustomizationRequest, isFurnitureProduct } from "@/components/customiza
 import { useCartStore } from "@/lib/store"
 import { isGuestWishlisted, useWishlist } from "@/hooks/useWishlist"
 import { trackMarketplaceEvent } from "@/lib/analyticsTracker"
+import { usableProductImage } from "@/lib/product-images"
 
 interface ProductCardProps {
   product: Product
@@ -25,6 +26,7 @@ export function ProductCard({ product, cornerBadge }: ProductCardProps) {
   const { toggleWishlist, wishlistPendingId } = useWishlist()
   const [isWished, setIsWished] = React.useState(false)
   const [imageError, setImageError] = React.useState(false)
+  const productImage = usableProductImage(product.images)
   React.useEffect(() => setIsWished(isGuestWishlisted(product.id)), [product.id])
 
   const handleWishlist = async (event: React.MouseEvent) => {
@@ -40,7 +42,7 @@ export function ProductCard({ product, cornerBadge }: ProductCardProps) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-[#111827]/10 bg-white transition-shadow hover:shadow-[0_2px_10px_rgba(17,24,39,0.12)]">
       <Link href={`/product/${product.slug}`} onClick={() => trackMarketplaceEvent("product_click", { productSlug: product.slug })} className="relative block aspect-square overflow-hidden bg-white" aria-label={`View ${product.name}`}>
-        {product.images?.[0] && !imageError ? <Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" onError={() => setImageError(true)} /> : <div className="flex h-full w-full flex-col items-center justify-center gap-1"><ImageOff className="h-6 w-6 text-[#111827]/15" /><span className="text-[9px] font-semibold uppercase tracking-wide text-[#111827]/25">Product image pending</span></div>}
+        {productImage && !imageError ? <Image src={productImage} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" onError={() => setImageError(true)} /> : <div className="flex h-full w-full flex-col items-center justify-center gap-1"><ImageOff className="h-6 w-6 text-[#111827]/15" /><span className="text-[9px] font-semibold uppercase tracking-wide text-[#111827]/25">Product image pending</span></div>}
         <div className={`absolute left-2 flex flex-col gap-1 ${cornerBadge === "rank" ? "top-7" : "top-2"}`}>
           <span className={`rounded-[3px] px-1.5 py-0.5 text-[9px] font-bold uppercase ${product.mode === "handmade" ? "bg-[#FACC15] text-[#111827]" : "bg-[#111827] text-white"}`}>{product.mode === "handmade" ? "Handcrafted" : "Contemporary"}</span>
           {product.state_code && <span className="flex items-center gap-1 rounded-[3px] bg-white/95 px-1.5 py-0.5 text-[9px] font-semibold text-[#111827]"><MapPin className="h-2.5 w-2.5" />{STATE_NAMES[product.state_code] || product.state_code}</span>}

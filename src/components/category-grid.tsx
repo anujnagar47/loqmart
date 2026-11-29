@@ -49,25 +49,16 @@ export function CategoryGrid() {
 
         <div className="grid grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
           {CRAFT_CATEGORIES.map((category) => {
-            const match = availableCategories.find((item) => category.aliases.some((alias) =>
-              item.slug.toLowerCase().includes(alias) || item.name.toLowerCase().includes(alias)
-            ))
-            const image_url = category.image
             const href = categoryHref(category, availableCategories)
+            const initials = category.name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("")
             return (
               <Link
                 key={category.slug}
                 href={href}
                 className="group flex min-w-0 flex-col items-center gap-2 rounded-md text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EAB308]"
               >
-                <span className="relative mx-auto aspect-square w-full max-w-[76px] overflow-hidden rounded-full border border-[#e8e4da] bg-white transition-all duration-200 group-hover:border-[#EAB308] group-hover:shadow-[0_0_0_3px_rgba(250,204,21,0.24)] sm:max-w-[112px]">
-                  {image_url && <img
-                    src={image_url}
-                    alt=""
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                    onError={(event) => { event.currentTarget.remove() }}
-                  />}
+                <span role="img" aria-label={`${category.name} category artwork pending upload`} className="relative mx-auto flex aspect-square w-full max-w-[76px] items-center justify-center overflow-hidden rounded-full border border-[#e8e4da] bg-[radial-gradient(circle_at_70%_25%,#fff8d8,#f2ebd5_62%,#e6dcc0)] text-lg font-black tracking-tight text-[#725c00] transition-all duration-200 group-hover:border-[#EAB308] group-hover:shadow-[0_0_0_3px_rgba(250,204,21,0.24)] sm:max-w-[112px] sm:text-2xl">
+                  {initials}
                 </span>
                 <span className="line-clamp-3 min-h-11 text-[11px] font-semibold leading-4 text-[#111827] transition-colors group-hover:text-[#111827]">
                   {category.name}

@@ -12,7 +12,9 @@ export interface HeroStateSlide {
 }
 
 const DEFAULT_SLIDE = {
-  image: "/images/banners/india-craft-hero.jpg",
+  // No hero photography is shipped yet. Keep the designed fallback visible
+  // until the banner listed in MANUAL_IMAGE_CHECKLIST.md is uploaded.
+  image: "",
   stateCode: "",
   stateName: "",
 }

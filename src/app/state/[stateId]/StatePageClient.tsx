@@ -177,8 +177,7 @@ export function StatePageClient() {
   const filteredProducts = data.products.filter(p =>
     selectedMode === "handmade" ? p.mode === "handmade" : p.mode === "machine_made"
   )
-  const stateSlug = stateName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-  const heroImage = stateStory?.image || STATE_HERITAGE_IMAGES[stateCode]?.src || `/images/states/${stateSlug}-hero.jpg`
+  const heroImage = stateStory?.image || STATE_HERITAGE_IMAGES[stateCode]?.src || null
   const heroAlt = stateStory?.imageAlt || STATE_HERITAGE_IMAGES[stateCode]?.alt || `${state.name} regional craft heritage illustration`
 
   return (
@@ -186,8 +185,8 @@ export function StatePageClient() {
       {/* Hero */}
       <div className="relative h-[50vh] min-h-[400px]">
         <div className="absolute inset-0 bg-gradient-to-br from-[#4d4632] via-[#725c00] to-[#1a1c1c]" />
-        {!heroImageFailed && <Image src={heroImage} alt={heroAlt} fill priority sizes="100vw" unoptimized className="object-cover" onError={() => setHeroImageFailed(true)} />}
-        {heroImageFailed && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-white/70"><span className="rounded border border-white/30 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-widest">State hero image pending · see IMAGE_UPLOAD_LIST.md</span></div>}
+        {heroImage && !heroImageFailed && <Image src={heroImage} alt={heroAlt} fill priority sizes="100vw" unoptimized className="object-cover" onError={() => setHeroImageFailed(true)} />}
+        {(!heroImage || heroImageFailed) && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-white/75"><span className="rounded border border-white/30 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-widest">{state.name} hero artwork pending · see MANUAL_IMAGE_CHECKLIST.md</span></div>}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         <div className="absolute inset-0 flex items-end">
           <div className="max-w-7xl mx-auto px-6 pb-12 w-full">
@@ -195,7 +194,7 @@ export function StatePageClient() {
               className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-4 transition-colors text-[13px]">
               <ChevronLeft className="w-4 h-4" /> Back to India Map
             </Link>
-            {STATE_HERITAGE_IMAGES[stateCode] && <span className="mb-3 block text-[10px] font-medium text-white/70">Illustrative artwork</span>}
+            {(STATE_HERITAGE_IMAGES[stateCode] || stateStory?.image) && <span className="mb-3 block text-[10px] font-medium text-white/70">Illustrative artwork</span>}
             <div className="mb-4">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-black text-[#111827]"
                 style={{ background: "#FACC15" }}>

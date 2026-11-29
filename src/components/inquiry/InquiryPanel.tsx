@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { ArrowRight, Check, Loader2, MapPin, MessageSquareText, Trash2, X } from "lucide-react"
 import { useInquiryStore } from "@/lib/store"
+import { usableProductImage } from "@/lib/product-images"
 
 const states: Record<string, string> = { RJ: "Rajasthan", UP: "Uttar Pradesh", MH: "Maharashtra", WB: "West Bengal", KA: "Karnataka", TN: "Tamil Nadu", OD: "Odisha", OR: "Odisha", GJ: "Gujarat", KL: "Kerala", AS: "Assam", JK: "Jammu & Kashmir" }
 type InquiryForm = { fullName: string; email: string; phone: string; cityState: string; note: string; website: string }
@@ -86,7 +87,7 @@ export function InquiryPanel({ page = false }: { page?: boolean }) {
               {items.map(item => (
                 <li key={item.product_id} className="flex gap-4 py-4 first:pt-0">
                   <Link href={`/product/${item.slug}`} onClick={() => { if (!page) close() }} className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md bg-[#f3f3f3]">
-                    {item.images[0] && <Image src={item.images[0]} alt={item.name} fill sizes="80px" className="object-cover" />}
+                    {usableProductImage(item.images) && <Image src={usableProductImage(item.images)!} alt={item.name} fill sizes="80px" className="object-cover" />}
                   </Link>
                   <div className="min-w-0 flex-1">
                     <Link href={`/product/${item.slug}`} onClick={() => { if (!page) close() }} className="line-clamp-2 text-sm font-semibold text-[#1a1c1c] hover:underline">{item.name}</Link>

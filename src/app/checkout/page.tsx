@@ -6,6 +6,7 @@ import { useState } from "react"
 import { ArrowRight, Check, Loader2, ShieldCheck } from "lucide-react"
 import { useCartStore } from "@/lib/store"
 import { cartItemPrice, formatCurrency } from "@/lib/utils"
+import { usableProductImage } from "@/lib/product-images"
 
 type Contact = { fullName: string; email: string; phone: string; cityState: string; note: string }
 const emptyContact: Contact = { fullName: "", email: "", phone: "", cityState: "", note: "" }
@@ -77,7 +78,7 @@ export default function CheckoutPage() {
         </section>
         <aside className="h-fit rounded-lg border border-[#d0c6ac] bg-white p-5 lg:sticky lg:top-24">
           <h2 className="font-bold text-[#1a1c1c]">Selected catalog</h2>
-          <div className="mt-4 max-h-96 space-y-3 overflow-y-auto">{items.map(item=><div key={item.id} className="flex items-center gap-3 border-b border-[#eeeeee] pb-3 last:border-0"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded bg-[#f3f3f3]">{item.product?.images?.[0]&&<Image src={item.product.images[0]} alt={item.product.name} fill sizes="56px" className="object-contain"/>}</div><div className="min-w-0 flex-1"><p className="line-clamp-2 text-sm font-semibold text-[#1a1c1c]">{item.product?.name||"Product"}</p><p className="text-xs text-[#4d4632]">Qty {item.quantity}{item.variant_name?` · ${item.variant_name}`:""}</p></div><span className="shrink-0 text-xs font-semibold">{formatCurrency(cartItemPrice(item)*item.quantity)}</span></div>)}</div>
+          <div className="mt-4 max-h-96 space-y-3 overflow-y-auto">{items.map(item=>{const image=usableProductImage(item.product?.images);return <div key={item.id} className="flex items-center gap-3 border-b border-[#eeeeee] pb-3 last:border-0"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded bg-[#f3f3f3]">{image&&<Image src={image} alt={item.product?.name||""} fill sizes="56px" className="object-contain"/>}</div><div className="min-w-0 flex-1"><p className="line-clamp-2 text-sm font-semibold text-[#1a1c1c]">{item.product?.name||"Product"}</p><p className="text-xs text-[#4d4632]">Qty {item.quantity}{item.variant_name?` · ${item.variant_name}`:""}</p></div><span className="shrink-0 text-xs font-semibold">{formatCurrency(cartItemPrice(item)*item.quantity)}</span></div>})}</div>
           <div className="mt-3 flex justify-between border-t border-[#d0c6ac] pt-4 text-sm"><span>Catalog value estimate</span><strong>{formatCurrency(subtotal)}</strong></div>
           <p className="mt-2 text-xs leading-5 text-[#4d4632]">Estimate only. The final price, stock and delivery details will be confirmed by our team.</p>
           {productIds.length>20&&<p className="mt-3 text-xs font-semibold text-red-700">This request supports up to 20 different products. Remove products from the cart to continue.</p>}

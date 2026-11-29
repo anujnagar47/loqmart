@@ -51,7 +51,9 @@ function StatePreview({
   const story = state.filterCodes.map((code) => stateStoryByCode(code)).find((item) => item?.image)
   const heritageImage = state.filterCodes.map((code) => STATE_MAP_IMAGES[code]).find(Boolean)
   const [heroIndex, setHeroIndex] = useState(0)
-  const heroCandidates = [...new Set([state.image, story?.image, heritageImage?.src].filter((src): src is string => Boolean(src)))]
+  // Use only images that are already shipped. State banner URLs stay in the
+  // upload checklist, but avoid requesting absent files until they exist.
+  const heroCandidates = [...new Set([story?.image, heritageImage?.src].filter((src): src is string => Boolean(src)))]
   const categoryCounts = new Map<string, { id: string; name: string; count: number }>()
   for (const product of products) {
     const category = product.categories || product.category

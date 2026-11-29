@@ -1,6 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/admin"
 import { CRAFT_CLUSTERS } from "@/lib/craft-taxonomy"
 import type { Product } from "@/types/database"
+import { withoutUnavailableProductImages } from "@/lib/product-images"
 
 export interface ProductListParams {
   mode?: string | null
@@ -142,7 +143,7 @@ export async function fetchProductsList(params: ProductListParams): Promise<Prod
   }
 
   return {
-    products: (data as unknown as Product[]) || [],
+    products: ((data as unknown as Product[]) || []).map(withoutUnavailableProductImages),
     total: count || 0,
     page,
     limit,
