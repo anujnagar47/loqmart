@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
@@ -29,7 +30,7 @@ export function CategoryGrid() {
   return (
     <section className="bg-white px-4 py-7 sm:px-6 md:py-9">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-5 flex items-end justify-between gap-4">
+        <div className="mb-7 flex items-end justify-between gap-4 sm:mb-9">
           <div>
             <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#111827]">
               {t("categoryGrid.eyebrow")}
@@ -47,22 +48,24 @@ export function CategoryGrid() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-10">
           {CRAFT_CATEGORIES.map((category) => {
             const href = categoryHref(category, availableCategories)
-            const initials = category.name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("")
+            const artwork = category.image
             return (
               <Link
                 key={category.slug}
                 href={href}
-                className="group flex min-w-0 flex-col items-center gap-2 rounded-md text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EAB308]"
+                className="group flex min-w-0 flex-col items-start rounded-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#725c00]"
               >
-                <span role="img" aria-label={`${category.name} category artwork pending upload`} className="relative mx-auto flex aspect-square w-full max-w-[76px] items-center justify-center overflow-hidden rounded-full border border-[#e8e4da] bg-[radial-gradient(circle_at_70%_25%,#fff8d8,#f2ebd5_62%,#e6dcc0)] text-lg font-black tracking-tight text-[#725c00] transition-all duration-200 group-hover:border-[#EAB308] group-hover:shadow-[0_0_0_3px_rgba(250,204,21,0.24)] sm:max-w-[112px] sm:text-2xl">
-                  {initials}
+                <span className="relative mb-3 block aspect-[18/13] w-full overflow-hidden">
+                  <Image src={artwork} alt={`${category.name} artisan craft study`} fill sizes="(max-width: 640px) 46vw, (max-width: 1024px) 22vw, 280px" className="object-contain transition-transform duration-500 ease-out group-hover:-translate-y-1" />
                 </span>
-                <span className="line-clamp-3 min-h-11 text-[11px] font-semibold leading-4 text-[#111827] transition-colors group-hover:text-[#111827]">
+                <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806a31]">{String(CRAFT_CATEGORIES.indexOf(category) + 1).padStart(2, "0")} / Craft study</span>
+                <span className="line-clamp-2 min-h-10 text-xs font-semibold leading-5 text-[#1a1c1c] transition-colors group-hover:text-[#725c00] sm:text-sm">
                   {category.name}
                 </span>
+                <span className="line-clamp-2 text-[11px] leading-4 text-[#625e53] sm:text-xs">{category.summary}</span>
               </Link>
             )
           })}

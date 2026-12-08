@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" fill="none">
+  <title>Silver filigree pendant and fine wirework</title>
+  <path d="M169 27c0-9 7-16 16-16s16 7 16 16-7 16-16 16-16-7-16-16Z" stroke="#8F713D" stroke-width="4"/>
+  <path d="M185 43v16" stroke="#8F713D" stroke-width="4"/>
+  <path d="M185 57c-30 16-48 43-48 76 0 49 48 86 48 86s48-37 48-86c0-33-18-60-48-76Z" fill="#E9E2D3" stroke="#725C00" stroke-width="3"/>
+  <path d="M185 69c-20 13-32 34-32 61 0 29 20 54 32 67 12-13 32-38 32-67 0-27-12-48-32-61Z" stroke="#A98A4C" stroke-width="3"/>
+  <path d="M185 81c-11 9-19 24-19 39 0 16 9 29 19 39 10-10 19-23 19-39 0-15-8-30-19-39Z" stroke="#8C6E42" stroke-width="2"/>
+  <path d="M156 109c12 8 19 17 20 27-1 10-8 19-20 27m58-54c-12 8-19 17-20 27 1 10 8 19 20 27M167 83c11 7 16 15 16 24m20-24c-11 7-16 15-16 24m-20 65c10-6 15-14 15-23m21 23c-10-6-15-14-15-23" stroke="#A98A4C" stroke-width="2"/>
+  <circle cx="185" cy="122" r="5" fill="#A84432"/><circle cx="156" cy="109" r="4" fill="#A84432"/><circle cx="214" cy="109" r="4" fill="#A84432"/><circle cx="156" cy="163" r="4" fill="#A84432"/><circle cx="214" cy="163" r="4" fill="#A84432"/>
+  <path d="M121 94c-13 17-19 39-15 60m159-60c13 17 19 39 15 60" stroke="#A98A4C" stroke-width="2" stroke-dasharray="2 5"/>
+  <path d="m105 91 8 3-5 7m144-7 8-3-3 10" stroke="#725C00" stroke-width="2"/>
+</svg>
