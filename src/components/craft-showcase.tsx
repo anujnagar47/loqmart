@@ -1,10 +1,12 @@
 "use client"
 
+import Image from "next/image"
+
 const CRAFTS = [
-  { name: "Pashmina weaving", region: "Kashmir", badge: "Artisan Handcrafted" },
-  { name: "Blue pottery", region: "Jaipur, Rajasthan", badge: "GI-Certified Origin" },
-  { name: "Dokra metal casting", region: "Bastar, Chhattisgarh", badge: "Artisan Handcrafted" },
-  { name: "Banarasi silk", region: "Varanasi, Uttar Pradesh", badge: "GI-Certified Origin" },
+  { name: "Pashmina weaving", region: "Kashmir", badge: "Artisan Handcrafted", image: "/images/crafts/pashmina-weaving.svg" },
+  { name: "Blue pottery", region: "Jaipur, Rajasthan", badge: "GI-Certified Origin", image: "/images/crafts/jaipur-blue-pottery.svg" },
+  { name: "Dokra metal casting", region: "Bastar, Chhattisgarh", badge: "Artisan Handcrafted", image: "/images/crafts/bastar-dhokra-metalwork.svg" },
+  { name: "Banarasi silk", region: "Varanasi, Uttar Pradesh", badge: "GI-Certified Origin", image: "/images/crafts/banarasi-silk-weaving.svg" },
 ]
 
 export function CraftShowcase() {
@@ -18,8 +20,8 @@ export function CraftShowcase() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CRAFTS.map(craft => <article key={craft.name} className="overflow-hidden border border-[#E5E7EB] bg-white">
-          <div className="relative aspect-[4/3] overflow-hidden bg-[radial-gradient(ellipse_at_75%_30%,rgba(252,208,32,.3),transparent_40%),linear-gradient(135deg,#f7f1df,#e7ddc2)]" role="img" aria-label={`${craft.name} image pending upload`}>
-            <div className="absolute inset-0 flex items-end p-4"><span className="border border-[#725c00]/25 bg-white/75 px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-[#725c00]">Craft image pending</span></div>
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#f3f3f3]">
+            <Image src={craft.image} alt={`${craft.name}, traditional craft of ${craft.region}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
             <span className="absolute left-3 top-3 bg-white/95 px-2.5 py-1 text-xs font-medium text-[#111827]">{craft.region}</span>
           </div>
           <div className="flex min-h-16 items-center justify-between gap-2 px-3 py-3">
