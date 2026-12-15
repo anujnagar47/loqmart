@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "populate:missing-images": "node --experimental-strip-types scripts/populate-missing-images.ts",
     "lint": "eslint",
     "test": "vitest run"
   },

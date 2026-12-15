@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { MapPin, Heart, MessageSquarePlus, Star, ChevronDown, Loader2 } from "lucide-react"
 import { useInquiryStore } from "@/lib/store"
 import { useWishlist } from "@/hooks/useWishlist"
 import type { Product } from "@/types/database"
 import { IndiaMapPreview } from "@/components/map/IndiaMapPreview"
+import { FallbackProductImage } from "@/components/fallback-product-image"
 
 type StateFeedProduct = Product & { seller?: { business_name: string } | null }
 
@@ -43,13 +43,7 @@ function FeedItem({ item, index }: { item: StateFeedProduct; index: number }) {
       className="bg-white rounded-[4px] overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-[#111827]/5">
       <Link href={`/product/${item.slug}`}>
         <div className="relative aspect-[4/5] overflow-hidden group">
-          {image ? (
-            <Image src={image} alt={item.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
-          ) : (
-            <div className="w-full h-full bg-[#ffffff] flex items-center justify-center">
-              <MessageSquarePlus className="w-10 h-10 text-[#111827]/20" />
-            </div>
-          )}
+          <FallbackProductImage src={image} alt={item.name} sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
           <div className="absolute top-3 left-3">
             {/* A plain span + router.push, not a nested <Link> — this badge
                 sits inside the card's own product <Link>, and an <a> inside
@@ -119,22 +113,35 @@ function FeedItem({ item, index }: { item: StateFeedProduct; index: number }) {
   )
 }
 
-export function StateFeed() {
+export function StateFeed({ excludeIds = [] }: { excludeIds?: string[] }) {
   const [items,   setItems]   = useState<StateFeedProduct[]>([])
   const [loading, setLoading] = useState(true)
   const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
-    fetch("/api/products?craft_type=handcrafted&sort=rating_desc&limit=8")
+    fetch("/api/products?craft_type=handcrafted&sort=rating_desc&limit=48")
       .then(r => r.json())
       .then(d => {
         const products = (d.products || []) as StateFeedProduct[]
-        const withState = products.filter((product) => product.state_code)
+        const excluded = new Set(excludeIds)
+        const ids = new Set<string>()
+        const names = new Set<string>()
+        const images = new Set<string>()
+        const sellerCounts = new Map<string, number>()
+        const withState = products.filter((product) => {
+          const name = product.name.toLowerCase().replace(/\s*\([^)]*\)\s*$/, "").replace(/[^a-z0-9]+/g, " ").trim()
+          const image = product.images?.[0]
+          const sellerId = product.seller_id || "unknown"
+          const sellerCount = sellerCounts.get(sellerId) || 0
+          if (!product.state_code || excluded.has(product.id) || ids.has(product.id) || names.has(name) || (image && images.has(image)) || sellerCount >= 2 || /\b(test|demo|sample|placeholder)\b/i.test(product.name)) return false
+          ids.add(product.id); names.add(name); if (image) images.add(image); sellerCounts.set(sellerId, sellerCount + 1)
+          return true
+        })
         setItems(withState)
         setLoading(false)
       })
       .catch(() => setLoading(false))
-  }, [])
+  }, [excludeIds])
 
   const visible = showAll ? items : items.slice(0, 4)
 

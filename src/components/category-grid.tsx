@@ -1,30 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
-import { CRAFT_CATEGORIES, categoryHref } from "@/lib/craft-taxonomy"
+import { CRAFT_CATEGORIES } from "@/lib/craft-taxonomy"
 
 export function CategoryGrid() {
   const { t } = useLanguage()
-  const [availableCategories, setAvailableCategories] = useState<Array<{ id: string; name: string; slug: string; image_url: string | null }>>([])
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    fetch("/api/categories", { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Categories unavailable")
-        return response.json()
-      })
-      .then((data) => {
-        setAvailableCategories((data.categories || []) as Array<{ id: string; name: string; slug: string; image_url: string | null }>)
-      })
-      .catch(() => {})
-
-    return () => controller.abort()
-  }, [])
 
   return (
     <section className="bg-white px-4 py-7 sm:px-6 md:py-9">
@@ -48,17 +30,22 @@ export function CategoryGrid() {
         </div>
 
         <div className="grid grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-8">
-          {CRAFT_CATEGORIES.map((category) => {
-            const href = categoryHref(category, availableCategories)
-            const initials = category.name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("")
+          {CRAFT_CATEGORIES.map((category, index) => {
+            const artworkPosition = `${(index % 6) * 20}% ${Math.floor(index / 6) * 50}%`
             return (
               <Link
                 key={category.slug}
-                href={href}
+                href={`/category/${category.slug}`}
                 className="group flex min-w-0 flex-col items-center gap-2 rounded-md text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EAB308]"
               >
-                <span role="img" aria-label={`${category.name} category artwork pending upload`} className="relative mx-auto flex aspect-square w-full max-w-[76px] items-center justify-center overflow-hidden rounded-full border border-[#e8e4da] bg-[radial-gradient(circle_at_70%_25%,#fff8d8,#f2ebd5_62%,#e6dcc0)] text-lg font-black tracking-tight text-[#725c00] transition-all duration-200 group-hover:border-[#EAB308] group-hover:shadow-[0_0_0_3px_rgba(250,204,21,0.24)] sm:max-w-[112px] sm:text-2xl">
-                  {initials}
+                <span
+                  aria-hidden="true"
+                  className="relative mx-auto flex aspect-square w-full max-w-[76px] items-center justify-center overflow-hidden rounded-full border border-[#e8e4da] bg-[#f2ebd5] transition-all duration-200 group-hover:border-[#EAB308] group-hover:shadow-[0_0_0_3px_rgba(250,204,21,0.24)] sm:max-w-[112px]"
+                >
+                  <span
+                    className="absolute inset-0 bg-no-repeat transition-transform duration-300 group-hover:scale-105"
+                    style={{ backgroundImage: "url('/images/categories/loqmart-category-atlas.jpg')", backgroundSize: "600% 300%", backgroundPosition: artworkPosition }}
+                  />
                 </span>
                 <span className="line-clamp-3 min-h-11 text-[11px] font-semibold leading-4 text-[#111827] transition-colors group-hover:text-[#111827]">
                   {category.name}

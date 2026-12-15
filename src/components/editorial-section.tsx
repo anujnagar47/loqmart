@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
 
@@ -17,9 +18,7 @@ export function EditorialSection() {
           transition={{ duration: 0.8 }}
         >
           <div className="absolute -inset-4 bg-gradient-to-r from-[#FACC15]/20 to-transparent rounded-[4px] blur-xl" />
-          <div className="absolute inset-0 z-10 flex items-end rounded-[4px] bg-[radial-gradient(ellipse_at_70%_25%,rgba(252,208,32,.2),transparent_42%),linear-gradient(135deg,#4d4632,#1a1c1c)] p-6 md:p-10" role="img" aria-label="Artisan workshop photography pending upload">
-            <span className="border border-white/25 bg-black/20 px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-white/70">Artisan workshop image pending</span>
-          </div>
+          <Image src="/images/crafts/banarasi-silk-weaving.svg" alt="Traditional Banarasi silk weaving pattern" fill sizes="(max-width: 768px) 100vw, 58vw" className="rounded-[4px] object-cover" />
         </motion.div>
         <motion.div 
           className="md:col-span-5"

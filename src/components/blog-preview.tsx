@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowRight, Clock, MapPin, BookOpen, Loader2 } from "lucide-react"
+import { ArrowRight, Clock, MapPin, BookOpen } from "lucide-react"
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
@@ -20,6 +20,12 @@ interface BlogPreviewPost {
   published_at: string | null
 }
 
+function postImage(post: BlogPreviewPost) {
+  if (post.featured_image) return post.featured_image
+  const code = post.state_code?.toUpperCase()
+  return code ? `/images/state-heroes/${code}.webp` : "/images/state-heroes/RJ.webp"
+}
+
 export function BlogPreview() {
   const { t } = useLanguage()
   const [posts, setPosts] = useState<BlogPreviewPost[]>(() => STATE_STORIES.slice(0, 3).map((story) => ({
@@ -27,7 +33,6 @@ export function BlogPreview() {
     excerpt: story.intro, featured_image: story.image || null, state_code: story.stateCode,
     reading_time: "8 min", published_at: null,
   })))
-  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     async function fetchPosts() {
@@ -71,9 +76,7 @@ export function BlogPreview() {
           </Link>
         </div>
 
-        {loading ? (
-          <div className="flex justify-center py-12"><Loader2 className="w-7 h-7 animate-spin text-[#111827]/30" /></div>
-        ) : posts.length === 0 ? (
+        {posts.length === 0 ? (
           <div className="border-y border-[#e8e4da] py-5 text-sm text-[#4B5563]">{t("blog.comingSoon")}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -87,15 +90,9 @@ export function BlogPreview() {
                 <Link href={`/blog/${post.slug}`}>
                   <article className="group bg-white rounded-[4px] overflow-hidden hover:shadow-[0_2px_10px_rgba(17,24,39,0.12)] transition-shadow duration-200 border border-[#111827]/10">
                     <div className="relative h-48 overflow-hidden">
-                      {post.featured_image ? (
-                        <Image src={post.featured_image} alt={post.title} fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#FACC15]/30 to-[#FACC15]/10 flex items-center justify-center">
-                          <BookOpen className="w-12 h-12 text-[#FACC15]/40" />
-                        </div>
-                      )}
+                      <Image src={postImage(post)} alt={post.title} fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700" />
                       {post.state_code && (
                         <div className="absolute top-3 left-3">
                           <span className="inline-flex items-center gap-1 bg-white/90 text-[#111827] text-xs font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">

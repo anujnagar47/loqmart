@@ -13,7 +13,7 @@ interface CartStore {
   userId: string | null
   setUserId: (userId: string | null) => void
   replaceItems: (items: CartItemType[]) => void
-  addItem: (product: Product, quantity?: number, variant?: ProductVariant | null) => void
+  addItem: (product: Product, quantity?: number, variant?: ProductVariant | null) => boolean
   removeItem: (productId: string, variantId?: string | null) => void
   updateQuantity: (productId: string, quantity: number, variantId?: string | null) => void
   clearCart: () => void
@@ -36,15 +36,21 @@ export const useCartStore = create<CartStore>()(
       setUserId: (userId) => set({ userId }),
       replaceItems: (items) => set({ items }),
       addItem: (product, quantity = 1, variant = null) => {
+        const requested = Number.isFinite(quantity) ? Math.floor(quantity) : 0
+        const stock = Math.max(0, Math.floor(variant?.stock ?? product.stock ?? 0))
+        if (requested < 1 || stock < 1) return false
         const items = get().items
         const variantId = variant?.id || null
         const existingItem = items.find(item => sameLine(item, product.id, variantId))
+        const currentQuantity = existingItem?.quantity || 0
+        const acceptedQuantity = Math.min(requested, stock - currentQuantity)
+        if (acceptedQuantity < 1) return false
 
         if (existingItem) {
           set({
             items: items.map(item =>
               sameLine(item, product.id, variantId)
-                ? { ...item, quantity: item.quantity + quantity }
+                ? { ...item, quantity: item.quantity + acceptedQuantity }
                 : item
             )
           })
@@ -54,7 +60,7 @@ export const useCartStore = create<CartStore>()(
               id: crypto.randomUUID(),
               user_id: '',
               product_id: product.id,
-              quantity,
+              quantity: acceptedQuantity,
               created_at: new Date().toISOString(),
               product,
               variant_id: variantId,
@@ -64,9 +70,10 @@ export const useCartStore = create<CartStore>()(
             }]
           })
         }
-        if (get().userId) syncAddToServer(product.id, variantId, quantity)
-        trackMarketplaceEvent('add_to_cart', { productId: product.id, quantity, variantId: variantId || '' })
+        if (get().userId) syncAddToServer(product.id, variantId, acceptedQuantity)
+        trackMarketplaceEvent('add_to_cart', { productId: product.id, quantity: acceptedQuantity, variantId: variantId || '' })
         if (!get().userId) trackGuestIntent('cart', get().items.map(item => ({ productId: item.product_id, quantity: item.quantity, variantId: item.variant_id })))
+        return true
       },
       removeItem: (productId, variantId = null) => {
         set({ items: get().items.filter(item => !sameLine(item, productId, variantId)) })
@@ -74,16 +81,22 @@ export const useCartStore = create<CartStore>()(
         else trackGuestIntent('cart', get().items.map(item => ({ productId: item.product_id, quantity: item.quantity, variantId: item.variant_id })))
       },
       updateQuantity: (productId, quantity, variantId = null) => {
-        if (quantity <= 0) {
+        const normalizedQuantity = Number.isFinite(quantity) ? Math.floor(quantity) : 0
+        if (normalizedQuantity <= 0) {
           get().removeItem(productId, variantId)
           return
         }
+        const currentItem = get().items.find(item => sameLine(item, productId, variantId))
+        if (!currentItem) return
+        const stock = Math.max(0, Math.floor(currentItem.variant_stock ?? currentItem.product?.stock ?? 0))
+        const safeQuantity = Math.min(normalizedQuantity, stock)
+        if (safeQuantity < 1) return
         set({
           items: get().items.map(item =>
-            sameLine(item, productId, variantId) ? { ...item, quantity } : item
+            sameLine(item, productId, variantId) ? { ...item, quantity: safeQuantity } : item
           )
         })
-        if (get().userId) syncSetQuantityOnServer(productId, variantId, quantity)
+        if (get().userId) syncSetQuantityOnServer(productId, variantId, safeQuantity)
         else trackGuestIntent('cart', get().items.map(item => ({ productId: item.product_id, quantity: item.quantity, variantId: item.variant_id })))
       },
       clearCart: () => {

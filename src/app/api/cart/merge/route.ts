@@ -26,17 +26,27 @@ export async function POST(request: Request) {
   const supabase = createServiceClient()
 
   for (const item of items) {
-    if (!item.product_id || !item.quantity || item.quantity < 1) continue
+    if (!item.product_id || !Number.isInteger(item.quantity) || item.quantity < 1) continue
     const variantId = item.variant_id || null
+
+    const { data: product, error: productError } = await supabase.from("products").select("stock").eq("id", item.product_id).maybeSingle()
+    if (productError || !product) continue
+    let stock = Number(product.stock) || 0
+    if (variantId) {
+      const { data: variant, error: variantError } = await supabase.from("product_variants").select("stock").eq("id", variantId).eq("product_id", item.product_id).maybeSingle()
+      if (variantError || !variant) continue
+      stock = Number(variant.stock) || 0
+    }
+    if (stock < 1) continue
 
     let existingQuery = supabase.from("cart_items").select("id, quantity").eq("user_id", user.id).eq("product_id", item.product_id)
     existingQuery = variantId ? existingQuery.eq("variant_id", variantId) : existingQuery.is("variant_id", null)
     const { data: existing } = await existingQuery.maybeSingle()
 
     if (existing) {
-      await supabase.from("cart_items").update({ quantity: existing.quantity + item.quantity, updated_at: new Date().toISOString() }).eq("id", existing.id)
+      await supabase.from("cart_items").update({ quantity: Math.min(stock, existing.quantity + item.quantity), updated_at: new Date().toISOString() }).eq("id", existing.id)
     } else {
-      await supabase.from("cart_items").insert({ user_id: user.id, product_id: item.product_id, variant_id: variantId, quantity: item.quantity })
+      await supabase.from("cart_items").insert({ user_id: user.id, product_id: item.product_id, variant_id: variantId, quantity: Math.min(stock, item.quantity) })
     }
   }
 

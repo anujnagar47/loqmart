@@ -20,7 +20,8 @@ import { isGuestWishlisted, useWishlist } from "@/hooks/useWishlist"
 import { trackRecentlyViewed } from "@/lib/recently-viewed"
 import { SponsoredSlot } from "@/components/sponsored-slot"
 import { startProductEngagement, trackMarketplaceEvent } from "@/lib/analyticsTracker"
-import type { Product, ProductVariant, ProductQuestion } from "@/types/database"
+import type { Product, ProductVariant, ProductQuestion, Review, Seller } from "@/types/database"
+import { productFallbackImage } from "@/lib/product-images"
 
 const STATE_NAMES: Record<string, string> = {
   RJ:"Rajasthan", UP:"Uttar Pradesh", MH:"Maharashtra", WB:"West Bengal",
@@ -31,6 +32,10 @@ const STATE_NAMES: Record<string, string> = {
   MN:"Manipur", ML:"Meghalaya", MZ:"Mizoram", NL:"Nagaland",
   SK:"Sikkim", TG:"Telangana", TR:"Tripura", AR:"Arunachal Pradesh",
   AS:"Assam", LA:"Ladakh",
+}
+
+type ProductReviewSummary = Pick<Review, "id" | "rating" | "created_at" | "title" | "comment" | "images"> & {
+  users?: { full_name: string } | null
 }
 
 function Thumbnail({ src }: { src: string }) {
@@ -56,10 +61,10 @@ export function ProductPageClient() {
   const { toggleWishlist } = useWishlist()
 
   const [product,        setProduct]        = useState<Product | null>(null)
-  const [reviews,        setReviews]        = useState<any[]>([])
+  const [reviews,        setReviews]        = useState<ProductReviewSummary[]>([])
   const [relatedProds,   setRelatedProds]   = useState<Product[]>([])
   const [sameStateProds, setSameStateProds] = useState<Product[]>([])
-  const [seller,         setSeller]         = useState<any>(null)
+  const [seller,         setSeller]         = useState<Pick<Seller, "business_name" | "gstin" | "swadeshi_rank"> | null>(null)
   const [loading,        setLoading]        = useState(true)
   const [notFound,       setNotFound]       = useState(false)
 
@@ -169,8 +174,8 @@ export function ProductPageClient() {
   }
 
   function handleBuyNow() {
-    if (!product || product.stock < 1) return
-    addToCart(product, 1, selectedVariant)
+    if (!product || (selectedVariant?.stock ?? product.stock) < 1) return
+    if (!addToCart(product, 1, selectedVariant)) return
     window.location.assign("/checkout")
   }
 
@@ -311,11 +316,11 @@ export function ProductPageClient() {
         <div className="fixed bottom-14 left-0 right-0 z-40 lg:hidden px-4 pb-2 pt-2"
           style={{ background: "rgba(248,245,240,0.97)", borderTop: "1px solid rgba(17,24,39,0.08)", backdropFilter: "blur(8px)" }}>
           <div className="flex items-center gap-3">
-            <button onClick={handleAddToCart} disabled={product.stock < 1}
+            <button onClick={handleAddToCart} disabled={(selectedVariant?.stock ?? product.stock) < 1}
               className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[4px] border border-[#725c00] px-3 text-[13px] font-bold text-[#725c00] disabled:opacity-50">
               <ShoppingCart className="h-4 w-4" /> Add to Cart
             </button>
-            <button onClick={handleBuyNow} disabled={product.stock < 1}
+            <button onClick={handleBuyNow} disabled={(selectedVariant?.stock ?? product.stock) < 1}
               className="h-11 flex-1 rounded-[4px] px-3 text-[13px] font-bold text-[#231b00] disabled:opacity-50"
               style={{ background: "#fcd020" }}>
               Buy Now
@@ -357,10 +362,7 @@ export function ProductPageClient() {
                   />
                 </button>
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[#f0ede8]">
-                  <ImageOff className="w-8 h-8 text-[#111827]/20" />
-                  <span className="text-[#111827]/30 text-xs font-medium">{images.length > 0 ? "Image unavailable" : "No image"}</span>
-                </div>
+                <Image src={productFallbackImage(product.name, product.tags || [])} alt={`${product.name} product image`} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-8" />
               )}
               {images.length > 0 && !mainImageError && (
                 <div className="absolute bottom-3 right-3 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center shadow pointer-events-none">
@@ -489,10 +491,10 @@ export function ProductPageClient() {
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
-                  <Button type="button" size="xl" variant="outline" className="w-full" onClick={handleAddToCart} disabled={product.stock < 1}>
+                  <Button type="button" size="xl" variant="outline" className="w-full" onClick={handleAddToCart} disabled={(selectedVariant?.stock ?? product.stock) < 1}>
                     <ShoppingCart className="h-4 w-4" /> Add to Cart
                   </Button>
-                  <Button type="button" size="xl" className="w-full" onClick={handleBuyNow} disabled={product.stock < 1}>
+                  <Button type="button" size="xl" className="w-full" onClick={handleBuyNow} disabled={(selectedVariant?.stock ?? product.stock) < 1}>
                     Buy Now
                   </Button>
                 </div>

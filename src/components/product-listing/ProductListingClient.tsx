@@ -38,10 +38,11 @@ export function ProductListingClient({
   title, subtitle, eyebrow, anchorCategory, initialProducts, initialTotal, initialError,
 }: ProductListingProps) {
   const { filters, update, resetFilters, hasActiveFilters } = useProductFilters()
+  const pageSize = anchorCategory ? 12 : 24
 
   const [products, setProducts] = useState<Product[]>(initialProducts || [])
   const [total,    setTotal]    = useState(initialTotal ?? initialProducts?.length ?? 0)
-  const [totalPages, setTotalPages] = useState(() => Math.max(1, Math.ceil((initialTotal ?? initialProducts?.length ?? 0) / 24)))
+  const [totalPages, setTotalPages] = useState(() => Math.max(1, Math.ceil((initialTotal ?? initialProducts?.length ?? 0) / pageSize)))
   const [loading,  setLoading]  = useState(!initialProducts)
   const [error,    setError]    = useState(Boolean(initialError))
   const [retryCount, setRetryCount] = useState(0)
@@ -99,7 +100,7 @@ export function ProductListingClient({
     if (filters.q) params.set("q", filters.q)
     params.set("sort", filters.sort)
     params.set("page", String(filters.page))
-    params.set("limit", "24")
+    params.set("limit", String(pageSize))
 
     fetch(`/api/products?${params}`, { signal: controller.signal })
       .then(r => { if (!r.ok) throw new Error("fetch failed"); return r.json() })

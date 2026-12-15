@@ -10,6 +10,8 @@ import { INDIA_STATE_BY_NAME, INDIA_STATE_DATA, type IndiaStateData } from "@/li
 import { STATE_MAP_IMAGES, stateStoryByCode } from "@/lib/state-stories"
 import { CATALOG_PRODUCTS } from "@/lib/catalog-search"
 import styles from "./IndiaMap.module.css"
+import { productFallbackImage } from "@/lib/product-images"
+import type { Geography as MapGeography } from "react-simple-maps"
 
 const INDIA_TOPO_JSON = "/maps/india-topo.json"
 
@@ -69,7 +71,7 @@ function StatePreview({
   return (
     <article className={styles.previewCard}>
       <header className={styles.previewHeader}>
-        {heroCandidates[heroIndex] ? <img className={styles.previewHeroImage} src={heroCandidates[heroIndex]} alt={`${state.name} regional craft heritage`} onError={() => setHeroIndex((index) => index + 1)} /> : <div className={styles.previewHeroFallback} aria-label={`${state.name} image pending`}><span>{state.name}</span><small>{tagline}</small></div>}
+        {heroCandidates[heroIndex] ? <img className={styles.previewHeroImage} src={heroCandidates[heroIndex]} alt={`${state.name} regional craft heritage`} onError={() => setHeroIndex((index) => index + 1)} /> : <div className={styles.previewHeroFallback} aria-label={`Regional craft heritage from ${state.name}`}><span>{state.name}</span><small>{tagline}</small></div>}
         <div className={styles.previewHeroScrim} />
         <button type="button" className={styles.previewClose} onClick={close} aria-label="Close state preview"><X size={17} /></button>
         <p className={styles.previewEyebrow}>Regional collection</p>
@@ -87,7 +89,7 @@ function StatePreview({
           {loadingProducts ? <p className={styles.trendingEmpty}>Loading products from {state.name}…</p> : products.length ? (
             <div className={styles.productMiniGrid}>
               {products.slice(0, 3).map((product) => <Link href={product.catalogOnly ? `/catalog/${product.slug}` : `/product/${product.slug}`} key={product.id} className={styles.productMiniCard}>
-                <span className={styles.productMiniImage}>{product.images?.[0] ? <img src={product.images[0]} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = "none" }} /> : null}</span>
+                <span className={styles.productMiniImage}><img src={product.images?.[0] || productFallbackImage(product.name)} alt="" loading="lazy" onError={event => { if (event.currentTarget.dataset.fallback) return; event.currentTarget.dataset.fallback = "true"; event.currentTarget.src = productFallbackImage(product.name) }} /></span>
                 <span className={styles.productMiniName}>{product.name}</span>
                 <span className={styles.productMiniPrice}>{product.price > 0 ? `₹${product.price.toLocaleString("en-IN")}` : "Price on request"}</span>
               </Link>)}
@@ -111,7 +113,7 @@ function StatePreview({
 }
 
 export function IndiaMap() {
-  const [geoData, setGeoData] = useState<any>(null)
+  const [geoData, setGeoData] = useState<object | null>(null)
   const [hoveredState, setHoveredState] = useState<IndiaStateData | null>(null)
   const [selectedState, setSelectedState] = useState<IndiaStateData | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
@@ -142,7 +144,9 @@ export function IndiaMap() {
       })
       .then((topology) => {
         const states = topology?.objects?.states
-        if (states) setGeoData(topojson.feature(topology, states))
+        if (states) {
+          setGeoData(topojson.feature(topology, states))
+        }
       })
       .catch((error) => {
         if (error.name !== "AbortError") console.error("Could not load India map:", error)
@@ -347,7 +351,7 @@ export function IndiaMap() {
                   aria-label="Interactive map of India"
                 >
                   <Geographies geography={geoData}>
-                    {({ geographies }: { geographies: any[] }) => geographies.map((geography: any) => {
+                    {({ geographies }: { geographies: MapGeography[] }) => geographies.map((geography) => {
                       const state = INDIA_STATE_BY_NAME.get(String(geography.properties?.st_nm || "").toLocaleLowerCase())
                       if (!state) return null
                       const inventory = getStateStats(state)

@@ -30,7 +30,9 @@
       "mrp": 126500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-krypton.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -63,7 +65,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-cypress.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -96,7 +100,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-queen.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -129,7 +135,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-queen-b.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -162,7 +170,9 @@
       "mrp": 225500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-crown.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -195,7 +205,9 @@
       "mrp": 225500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-crounus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -228,7 +240,9 @@
       "mrp": 121000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-sparta.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -261,7 +275,9 @@
       "mrp": 143000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-xalvador.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -294,7 +310,9 @@
       "mrp": 170500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-vega.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -327,7 +345,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-caribbean.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -360,7 +380,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-oval.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -393,7 +415,9 @@
       "mrp": 143000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-ventus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -426,7 +450,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-bali-pool-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -459,7 +485,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-barcelona.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -492,7 +520,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-red-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -525,7 +555,9 @@
       "mrp": 203500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-designer-pool-table-parson-pool.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -558,7 +590,9 @@
       "mrp": 115500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-3-in-1-game-table-3-in-1-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -590,7 +624,9 @@
       "mrp": 60500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-premium.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -623,7 +659,9 @@
       "mrp": 69300,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-premium-plus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -656,7 +694,9 @@
       "mrp": 80300,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-white-edition.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -689,7 +729,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-black-edition.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -722,7 +764,9 @@
       "mrp": 77000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-tang-edition.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -755,7 +799,9 @@
       "mrp": 85800,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-diamond.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -788,7 +834,9 @@
       "mrp": 104500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-diamond-plus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -821,7 +869,9 @@
       "mrp": 137500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-heritage-lion-leg.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -854,7 +904,9 @@
       "mrp": 148500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-grey-series.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -887,7 +939,9 @@
       "mrp": 148500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-indian-pool-table-jbs-classic-j-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -920,7 +974,9 @@
       "mrp": 99000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-regent-mini-snooker-table-jbs-pro-series.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -952,7 +1008,9 @@
       "mrp": 121000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-regent-mini-snooker-table-jbs-strom-series.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -984,7 +1042,9 @@
       "mrp": 148500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-regent-mini-snooker-table-jbs-strom-plus-series.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1016,7 +1076,9 @@
       "mrp": 176000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-regent-mini-snooker-table-jbs-italian-series.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1048,7 +1110,9 @@
       "mrp": 231000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-regent-mini-snooker-table-jbs-classic-j-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1080,7 +1144,9 @@
       "mrp": 132000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-pro.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1111,7 +1177,9 @@
       "mrp": 154000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-pro-plus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1142,7 +1210,9 @@
       "mrp": 170500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-strom.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1173,7 +1243,9 @@
       "mrp": 231000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-hurricane.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1204,7 +1276,9 @@
       "mrp": 286000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-hurricane-plus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1235,7 +1309,9 @@
       "mrp": 324500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-star.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1266,7 +1342,9 @@
       "mrp": 352000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-classic-j-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1297,7 +1375,9 @@
       "mrp": 407000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-classic-j-1-plus.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1328,7 +1408,9 @@
       "mrp": 462000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-grey.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1359,7 +1441,9 @@
       "mrp": 462000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-royal-snooker-table-jbs-victor.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1390,7 +1474,9 @@
       "mrp": 33000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-foosball-table-jaipur-billiards-123-in.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1421,7 +1507,9 @@
       "mrp": 22000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-foosball-table-jaipur-billiards-pearl-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1452,7 +1540,9 @@
       "mrp": 33000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-foosball-table-jaipur-billiards-bb-6006-in.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1483,7 +1573,9 @@
       "mrp": 49500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-foosball-table-jaipur-billiards-bb-6111-in.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1514,7 +1606,9 @@
       "mrp": 82500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-foosball-table-jaipur-billiards-bb-6111-in-solid-steel-rod.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1545,7 +1639,9 @@
       "mrp": 16500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-pro-18mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1580,7 +1676,9 @@
       "mrp": 22000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-strom-18mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1615,7 +1713,9 @@
       "mrp": 27500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-hurricane-25mm-blue.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1651,7 +1751,9 @@
       "mrp": 29700,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-hurricane-25mm-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1687,7 +1789,9 @@
       "mrp": 33000,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-classic-25mm-blue.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1723,7 +1827,9 @@
       "mrp": 35200,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-tennis-table-jbs-classic-25mm-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1759,7 +1865,9 @@
       "mrp": 6820,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-carrom-carrom-board-8mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1794,7 +1902,9 @@
       "mrp": 8250,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-carrom-carrom-board-12mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1829,7 +1939,9 @@
       "mrp": 93500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chess-table-chess-1-rose-wood.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1861,7 +1973,9 @@
       "mrp": 93500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-ludo-game-table-ludo.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1891,7 +2005,9 @@
       "mrp": 93500,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snake-and-ladder-game-table-snake-ladder.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1921,7 +2037,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-shuffleboard-shuffle-board.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1950,7 +2068,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-billee-chalk.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -1979,7 +2099,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-century-pro-chalk.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2008,7 +2130,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-master-chalk-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2037,7 +2161,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-taom-v10-chalk.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2066,7 +2192,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-triangle-chalk.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2095,7 +2223,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-aramith-1g-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2124,7 +2254,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-aramith-tournament-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2153,7 +2285,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-aramith-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2182,7 +2316,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-basic-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2211,7 +2347,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-snooker-partner-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2240,7 +2378,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-ball-set-xingkang-snooker-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2269,7 +2409,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-ball-set-aramith-premier-pool-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2298,7 +2440,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-ball-set-basic-pool-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2327,7 +2471,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-ball-set-partner-pool-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2356,7 +2502,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-ball-set-xing-kong-pool-ball-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2385,7 +2533,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-777-pool-table-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2414,7 +2564,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-777-pool-table-camel.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2443,7 +2595,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-blue-777-pool-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2472,7 +2626,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-w-980-pool-table-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2501,7 +2657,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-w-pro-pool-table-cloth-red.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2530,7 +2688,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-wiraka-777-green-pool-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2559,7 +2719,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-777-pool-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2588,7 +2750,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-w-980-pool-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2617,7 +2781,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-wiraka-6565-pool-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2646,7 +2812,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-777-pool-table-red.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2675,7 +2843,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-777-pool-table-yellow.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2704,7 +2874,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-w-pro-pool-table-cloth-blue.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2733,7 +2905,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-pool-table-cloth-w-pro-pool-table-cloth-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2762,7 +2936,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-777-snooker-table-cloth-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2791,7 +2967,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-hainsworth-table-cloth-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2820,7 +2998,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-wiraka-6565-pool-table-cloth.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2849,7 +3029,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-liberwin-b-cloth.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2878,7 +3060,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-strachan-6811-28-oz-club-gold.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2907,7 +3091,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-strachan-6811-30-oz.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2936,7 +3122,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-wiraka-777-green-snooker-table.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2965,7 +3153,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-snooker-table-cloth-liberwin-a-cloth.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -2994,7 +3184,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-plastic-chalk-holder.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3023,7 +3215,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-leather-pouch-chalk-holder-front.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3052,7 +3246,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-magnet-chalk-holder-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3081,7 +3277,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-round-shape-chalk-holder-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3110,7 +3308,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-metal-chalk-holder-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3139,7 +3339,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-chalk-holder-metal-chalk-holder-2.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3168,7 +3370,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-brass-cross-rest-stick.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3197,7 +3401,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-brass-cross-rest.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3226,7 +3432,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-long-spider-rest-mouth-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3255,7 +3463,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-long-spider-rest-mouth-2.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3284,7 +3494,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-swan-mouth-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3313,7 +3525,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-swan-mouth-2.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3342,7 +3556,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-mouth-stick.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3371,7 +3587,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-rest-cue-stick-and-mouth-short-spider-rest-mouth-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3400,7 +3618,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-triangle-frame-heavy-plastic-white-triangle.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3429,7 +3649,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-triangle-frame-plastic-9-ball-frame.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3458,7 +3680,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-triangle-frame-plastic-triangle.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3487,7 +3711,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-triangle-frame-wooden-9-ball-frame.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3516,7 +3742,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-triangle-frame-wooden-triangle.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3545,7 +3773,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-basket-pocket-5-and-8-inch.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3574,7 +3804,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-corner-pocket-rubber.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3603,7 +3835,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-leather-jhalar-pocket-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3632,7 +3866,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-american-table-pocket.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3661,7 +3897,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-cotton-jali-heavy.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3690,7 +3928,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-inner-pocket.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3719,7 +3959,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-upper-outer-pocket-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3748,7 +3990,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-leather-for-inner-pocket.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3777,7 +4021,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-pocket-leather-for-outer-pocket.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3806,7 +4052,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-railing-set-brass-railing.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3835,7 +4083,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-railing-set-golden-railing-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3864,7 +4114,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-railing-set-heavy-railing-set-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3893,7 +4145,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-railing-set-heavy-railing-set-golden.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3922,7 +4176,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-railing-set-plastic-railing-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3951,7 +4207,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-stand-plastic-cue-stand.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -3980,7 +4238,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-stand-wooden-cue-stand.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4009,7 +4269,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-brush-9-inches-brush.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4038,7 +4300,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-brush-plastic-table-corner-brush.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4067,7 +4331,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-table-brush-wooden-side-corner-brush.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4096,7 +4362,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-pool-table-pink.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4125,7 +4393,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-pool-table-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4154,7 +4424,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-melin-cushion-rubber-pool-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4183,7 +4455,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-nrc-snooker-rubber-set.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4212,7 +4486,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-v-shape-cushion-rubber.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4241,7 +4517,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-pool-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4270,7 +4548,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-snooker-table-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4299,7 +4579,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-melin-cushion-rubber-snooker-table-pink.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4328,7 +4610,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-melin-cushion-rubber-pool-table-black.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4357,7 +4641,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-snooker-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4386,7 +4672,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-basic-cushion-rubber-snooker-table-pink.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4415,7 +4703,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cushion-rubber-melin-cushion-rubber-snooker-table-green.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4444,7 +4734,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-aramith-billiard-ball-cleaner.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4473,7 +4765,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-ball-position-marker.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4502,7 +4796,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-cue-tip-fixing-glue.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4531,7 +4827,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-cue-tip-puncher.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4560,7 +4858,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-billiard-and-pool-table-cue-tip-shaper.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4589,7 +4889,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-billiards-and-pool-hanging-rubber.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4618,7 +4920,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-cue-tip-repair-clamp.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4647,7 +4951,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-cue-tip-setter.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4676,7 +4982,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-billiards-and-pool-table-ashtray.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4705,7 +5013,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-billiards-table-iron.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4734,7 +5044,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-accessory-cue-tip-sharpener.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4763,7 +5075,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-extension-billiard-and-pool-telescopic-cue-extension-black-fiber.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4792,7 +5106,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-extension-billiards-and-snooker-telescopic-cue-extension-metal.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4821,7 +5137,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-game-table-light-15-slot-led-light.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4850,7 +5168,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-game-table-light-apollo-black-hanging-light-1.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4879,7 +5199,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-game-table-light-apollo-black-hanging-light-3.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4908,7 +5230,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-game-table-light-steel-rod-3-dome-pool-light.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4937,7 +5261,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-game-table-light-steel-rod-6-dome-snooker-light.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4966,7 +5292,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-hook-billiards-wave-stand-500x500.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -4995,7 +5323,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-billiards-hook-billiards-table-hook.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5024,7 +5354,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-ball-case-and-tray-pool-ball-case.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5053,7 +5385,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-ball-case-and-tray-snooker-ball-case.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5082,7 +5416,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-ball-case-and-tray-pool-ball-tray.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5111,7 +5447,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-ball-case-and-tray-snooker-ball-tray.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5140,7 +5478,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-blue-color-9mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5169,7 +5509,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-blue-diamond-9mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5198,7 +5540,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-meilin-10-5mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5227,7 +5571,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-omin-red-10mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5256,7 +5602,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-brunswick-blue-diamond-9mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5285,7 +5633,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-buffalo-10mm-cue-tip.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5314,7 +5664,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-plastic-9mm-slip-on-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5343,7 +5695,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-precision-9mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5372,7 +5726,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-elk-master-10mm-and-12mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5401,7 +5757,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-first-class-leather-tips-10mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5430,7 +5788,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-royal-oak-leather-cue-tips-10mm.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",
@@ -5459,7 +5819,9 @@
       "mrp": 0,
       "stock": 0,
       "unit": "piece",
-      "images": [],
+      "images": [
+        "/images/products/jbs-cue-tip-sapphire-9mm-tips.svg"
+      ],
       "mode": "machine_made",
       "approval_status": "pending",
       "state_code": "RJ",

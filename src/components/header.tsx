@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { User, Menu, X, ChevronDown, Package, Wallet, Heart, LocateFixed, Shield, Store, Sparkles } from "lucide-react"
+import { User, UserRound, Menu, X, ChevronDown, Package, Wallet, Heart, LocateFixed, Shield, Store, Sparkles, ShoppingCart, MessageCircleQuestion } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
@@ -37,6 +37,7 @@ export function Header() {
   const [locationOpen, setLocationOpen] = useState(false)
   const [deliveryState, setDeliveryState] = useState("India")
   const [pincode, setPincode] = useState("")
+  const [cartHydrated, setCartHydrated] = useState(false)
 
   const [authUser,  setAuthUser]  = useState<SupabaseUser | null>(null)
   const [authReady, setAuthReady] = useState(false)
@@ -47,6 +48,14 @@ export function Header() {
   const openInquiry = useInquiryStore((state) => state.openDrawer)
 
   const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const unsubscribe = useCartStore.persist.onFinishHydration(() => setCartHydrated(true))
+    if (useCartStore.persist.hasHydrated()) {
+      queueMicrotask(() => setCartHydrated(true))
+    }
+    return unsubscribe
+  }, [])
 
   // Load auth session once
   useEffect(() => {
@@ -89,18 +98,10 @@ export function Header() {
       } catch { /* optional browser preference */ }
     }
     window.addEventListener("loqmart:location-updated", refreshLocation)
+    // Read browser-only preferences after the initial render to keep the
+    // server HTML and first client render aligned during hydration.
+    queueMicrotask(() => refreshLocation())
     return () => window.removeEventListener("loqmart:location-updated", refreshLocation)
-  }, [])
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("loqmart-delivery-location")
-      if (saved) {
-        const location = JSON.parse(saved) as { state?: string; pincode?: string }
-        if (location.state) setDeliveryState(location.state)
-        if (location.pincode) setPincode(location.pincode)
-      }
-    } catch { /* optional preference */ }
   }, [])
 
   function saveDeliveryLocation() {
@@ -219,8 +220,9 @@ export function Header() {
               <span className={cn("px-2 py-1 rounded-[3px] transition-colors", locale === "hi" ? "bg-white text-[#111827]" : "text-[#111827]/50")}>हिं</span>
             </button>
 
-            <Link href="/wishlist" className="hidden sm:flex p-2 rounded-[4px] hover:bg-[#111827]/10 transition-colors" aria-label={t("header.wishlist")}>
-              <Heart className="w-5 h-5" />
+            <Link href="/wishlist" className="flex items-center gap-1.5 rounded-[4px] p-2 transition-colors hover:bg-[#111827]/10" aria-label={t("header.wishlist")}>
+              <Heart className="h-[19px] w-[19px]" strokeWidth={1.8} />
+              <span className="hidden text-[13px] font-bold md:inline">{t("header.wishlist")}</span>
             </Link>
 
             {/* Account — Amazon-style two-line block */}
@@ -235,7 +237,8 @@ export function Header() {
                 >
                   <span className="text-[10px] opacity-60 hidden sm:block">{t("header.hello")} {authUser ? firstName : t("header.signIn")}</span>
                   <span className="text-[13px] font-bold flex items-center gap-0.5">
-                    <User className="w-4 h-4 sm:hidden" />
+                    <User className="h-[18px] w-[18px] sm:hidden" strokeWidth={1.8} />
+                    <UserRound className="hidden h-[18px] w-[18px] sm:block" strokeWidth={1.8} />
                     <span className="hidden sm:inline">{t("header.account")}</span>
                     <ChevronDown className={cn("w-3 h-3 transition-transform hidden sm:block", userOpen && "rotate-180")} />
                   </span>
@@ -294,12 +297,12 @@ export function Header() {
             </div>
 
             <Link href="/cart" className="relative flex items-center gap-1.5 p-2 rounded-[4px] hover:bg-[#111827]/10 transition-colors" aria-label="Open cart">
-              <span className="relative"><LoqIcon name="buyer-basket" className="h-6 w-6" />{cartCount > 0 && <span className="absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#ba1a1a] px-1 text-[10px] font-black leading-none text-white">{cartCount > 99 ? "99+" : cartCount}</span>}</span>
+              <span className="relative"><ShoppingCart aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />{cartHydrated && cartCount > 0 && <span className="absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#ba1a1a] px-1 text-[10px] font-black leading-none text-white">{cartCount > 99 ? "99+" : cartCount}</span>}</span>
               <span className="text-[13px] font-bold hidden sm:inline">Cart</span>
             </Link>
             <button type="button" onClick={openInquiry} className="relative flex items-center gap-1.5 p-2 rounded-[4px] hover:bg-[#111827]/10 transition-colors" aria-label="Open inquiry list">
               <motion.div whileTap={{ scale: 0.88 }} className="relative">
-                <LoqIcon name="buyer-basket" className="h-6 w-6" />
+                <MessageCircleQuestion aria-hidden="true" className="h-5 w-5" strokeWidth={1.8} />
                 <AnimatePresence>
                   {inquiryCount > 0 && (
                     <motion.span

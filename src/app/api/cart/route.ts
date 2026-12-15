@@ -35,14 +35,27 @@ export async function POST(request: Request) {
   const body = await request.json()
   const productId = body.product_id as string | undefined
   const variantId = (body.variant_id as string | undefined) || null
-  const quantity = Math.max(1, Number(body.quantity) || 1)
+  const quantity = Number(body.quantity)
   if (!productId) return NextResponse.json({ error: "product_id is required" }, { status: 400 })
+  if (!Number.isFinite(quantity) || !Number.isInteger(quantity) || quantity < 1) return NextResponse.json({ error: "Quantity must be a positive whole number" }, { status: 400 })
 
   const supabase = createServiceClient()
+  const { data: product, error: productError } = await supabase.from("products").select("stock").eq("id", productId).maybeSingle()
+  if (productError) return NextResponse.json({ error: "Failed to verify product availability" }, { status: 500 })
+  if (!product) return NextResponse.json({ error: "Product is unavailable" }, { status: 404 })
+  let stock = Number(product.stock) || 0
+  if (variantId) {
+    const { data: variant, error: variantError } = await supabase.from("product_variants").select("stock").eq("id", variantId).eq("product_id", productId).maybeSingle()
+    if (variantError) return NextResponse.json({ error: "Failed to verify product option availability" }, { status: 500 })
+    if (!variant) return NextResponse.json({ error: "Product option is unavailable" }, { status: 404 })
+    stock = Number(variant.stock) || 0
+  }
+  if (stock < 1) return NextResponse.json({ error: "Product is out of stock" }, { status: 409 })
 
   let existingQuery = supabase.from("cart_items").select("id, quantity").eq("user_id", user.id).eq("product_id", productId)
   existingQuery = variantId ? existingQuery.eq("variant_id", variantId) : existingQuery.is("variant_id", null)
   const { data: existing } = await existingQuery.maybeSingle()
+  if ((existing?.quantity || 0) + quantity > stock) return NextResponse.json({ error: "Requested quantity exceeds available stock" }, { status: 409 })
 
   if (existing) {
     await supabase.from("cart_items").update({ quantity: existing.quantity + quantity, updated_at: new Date().toISOString() }).eq("id", existing.id)
@@ -65,6 +78,7 @@ export async function PUT(request: Request) {
   const variantId = (body.variant_id as string | undefined) || null
   const quantity = Number(body.quantity)
   if (!productId) return NextResponse.json({ error: "product_id is required" }, { status: 400 })
+  if (!Number.isFinite(quantity) || !Number.isInteger(quantity)) return NextResponse.json({ error: "Quantity must be a whole number" }, { status: 400 })
 
   const supabase = createServiceClient()
 
@@ -73,6 +87,17 @@ export async function PUT(request: Request) {
     delQuery = variantId ? delQuery.eq("variant_id", variantId) : delQuery.is("variant_id", null)
     await delQuery
   } else {
+    const { data: product, error: productError } = await supabase.from("products").select("stock").eq("id", productId).maybeSingle()
+    if (productError) return NextResponse.json({ error: "Failed to verify product availability" }, { status: 500 })
+    if (!product) return NextResponse.json({ error: "Product is unavailable" }, { status: 404 })
+    let stock = Number(product.stock) || 0
+    if (variantId) {
+      const { data: variant, error: variantError } = await supabase.from("product_variants").select("stock").eq("id", variantId).eq("product_id", productId).maybeSingle()
+      if (variantError) return NextResponse.json({ error: "Failed to verify product option availability" }, { status: 500 })
+      if (!variant) return NextResponse.json({ error: "Product option is unavailable" }, { status: 404 })
+      stock = Number(variant.stock) || 0
+    }
+    if (stock < 1 || quantity > stock) return NextResponse.json({ error: "Requested quantity exceeds available stock" }, { status: 409 })
     let updQuery = supabase.from("cart_items").update({ quantity, updated_at: new Date().toISOString() }).eq("user_id", user.id).eq("product_id", productId)
     updQuery = variantId ? updQuery.eq("variant_id", variantId) : updQuery.is("variant_id", null)
     await updQuery

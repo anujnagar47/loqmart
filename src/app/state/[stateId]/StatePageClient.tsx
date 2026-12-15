@@ -11,7 +11,8 @@ import { LoqIcon } from "@/components/loq-icon"
 import type { Product, Seller } from "@/types/database"
 import { SponsoredSlot } from "@/components/sponsored-slot"
 import { trackMarketplaceEvent } from "@/lib/analyticsTracker"
-import { STATE_HERITAGE_IMAGES, stateStoryByCode } from "@/lib/state-stories"
+import { INDIA_STATE_DATA } from "@/lib/indiaStateData"
+import { stateStoryByCode } from "@/lib/state-stories"
 
 interface StateInfo {
   name: string
@@ -39,6 +40,7 @@ const STATE_CODE_MAP: Record<string, string> = {
   "chandigarh": "CH",
   "chhattisgarh": "CT",
   "dadra-and-nagar-haveli": "DN",
+  "dadra-and-nagar-haveli-and-daman-and-diu": "DN",
   "daman-and-diu": "DD",
   "delhi": "DL",
   "goa": "GA",
@@ -78,7 +80,7 @@ export const STATE_NAMES: Record<string, string> = {
   BR: "Bihar",
   CH: "Chandigarh",
   CT: "Chhattisgarh",
-  DN: "Dadra and Nagar Haveli",
+  DN: "Dadra and Nagar Haveli and Daman and Diu",
   DD: "Daman and Diu",
   DL: "Delhi",
   GA: "Goa",
@@ -174,19 +176,22 @@ export function StatePageClient() {
 
   const state = data.state!
   const stateStory = stateStoryByCode(stateCode)
+  const regionalData = INDIA_STATE_DATA.find((item) => item.filterCodes.includes(stateCode))
+  const stateHeroCode = stateCode === "DD" ? "DD" : regionalData?.id || stateCode
+  const heroCraft = stateCode === "DD" ? "coconut and coir craft" : regionalData?.crafts[0] || "regional crafts"
   const filteredProducts = data.products.filter(p =>
     selectedMode === "handmade" ? p.mode === "handmade" : p.mode === "machine_made"
   )
-  const heroImage = stateStory?.image || STATE_HERITAGE_IMAGES[stateCode]?.src || null
-  const heroAlt = stateStory?.imageAlt || STATE_HERITAGE_IMAGES[stateCode]?.alt || `${state.name} regional craft heritage illustration`
+  const heroImage = `/images/state-heroes/${stateHeroCode}.webp`
+  const heroAlt = `${state.name} artisan creating ${heroCraft} in a local workshop`
 
   return (
     <div className="min-h-screen" style={{ background: "#FBF9F5" }}>
       {/* Hero */}
       <div className="relative h-[50vh] min-h-[400px]">
         <div className="absolute inset-0 bg-gradient-to-br from-[#4d4632] via-[#725c00] to-[#1a1c1c]" />
-        {heroImage && !heroImageFailed && <Image src={heroImage} alt={heroAlt} fill priority sizes="100vw" unoptimized className="object-cover" onError={() => setHeroImageFailed(true)} />}
-        {(!heroImage || heroImageFailed) && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-white/75"><span className="rounded border border-white/30 bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-widest">{state.name} hero artwork pending · see MANUAL_IMAGE_CHECKLIST.md</span></div>}
+        {heroImage && !heroImageFailed && <Image src={heroImage} alt={heroAlt} fill priority sizes="100vw" className="object-cover" onError={() => setHeroImageFailed(true)} />}
+        {heroImageFailed && <div className="absolute inset-0 bg-[#4d4632]" aria-hidden="true" />}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         <div className="absolute inset-0 flex items-end">
           <div className="max-w-7xl mx-auto px-6 pb-12 w-full">
@@ -194,7 +199,6 @@ export function StatePageClient() {
               className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-4 transition-colors text-[13px]">
               <ChevronLeft className="w-4 h-4" /> Back to India Map
             </Link>
-            {(STATE_HERITAGE_IMAGES[stateCode] || stateStory?.image) && <span className="mb-3 block text-[10px] font-medium text-white/70">Illustrative artwork</span>}
             <div className="mb-4">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-black text-[#111827]"
                 style={{ background: "#FACC15" }}>

@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
 import { Home, Search, ShoppingCart, User } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -14,6 +15,15 @@ import { DemandCapture, DemandCaptureStrip } from "@/components/demand/DemandCap
 function MobileBottomNav() {
   const pathname = usePathname()
   const itemCount = useCartStore((s) => s.getItemCount())
+  const [cartHydrated, setCartHydrated] = useState(false)
+
+  useEffect(() => {
+    const unsubscribe = useCartStore.persist.onFinishHydration(() => setCartHydrated(true))
+    if (useCartStore.persist.hasHydrated()) {
+      queueMicrotask(() => setCartHydrated(true))
+    }
+    return unsubscribe
+  }, [])
 
   const tabs = [
     { href: "/",        icon: Home,         label: "Home"    },
@@ -34,7 +44,7 @@ function MobileBottomNav() {
               style={{ color: active ? "#111827" : "rgba(17,24,39,0.4)" }}>
               <div className="relative">
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.5 : 1.8} />
-                {href === "/cart" && itemCount > 0 && (
+                {href === "/cart" && cartHydrated && itemCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black text-white"
                     style={{ background: "#ba1a1a" }}>
                     {itemCount > 9 ? "9+" : itemCount}

@@ -13,11 +13,11 @@ INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 VALUES (
   'product-images', 'product-images', true,
   10485760,  -- 10 MB
-  ARRAY['image/jpeg','image/png','image/webp','image/gif']
+  ARRAY['image/jpeg','image/png','image/webp','image/gif','image/svg+xml']
 ) ON CONFLICT (id) DO UPDATE SET
   public = true,
   file_size_limit = 10485760,
-  allowed_mime_types = ARRAY['image/jpeg','image/png','image/webp','image/gif'];
+  allowed_mime_types = ARRAY['image/jpeg','image/png','image/webp','image/gif','image/svg+xml'];
 
 -- ── 2. seller-assets ──────────────────────────────────────────────
 -- Bucket name: seller-assets | Public: YES | 5MB max (logos/banners)
