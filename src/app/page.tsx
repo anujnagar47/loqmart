@@ -3,6 +3,7 @@ import { TrustBar } from "@/components/trust-bar"
 import { CategoryGrid } from "@/components/category-grid"
 import { FeaturedProducts } from "@/components/featured-products"
 import { StateFeed } from "@/components/state-feed"
+import { RegionalProductMarquee } from "@/components/craft-showcase"
 import { IndiaMap } from "@/components/map/IndiaMap"
 import { SellerSpotlight } from "@/components/seller-spotlight"
 import { EditorialSection } from "@/components/editorial-section"
@@ -20,6 +21,7 @@ export default function HomePage() {
       <SellerSpotlight />
       <EditorialSection />
       <BlogPreview />
+      <RegionalProductMarquee />
     </>
   )
 }

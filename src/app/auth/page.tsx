@@ -203,23 +203,14 @@ function AuthPageContent() {
   return (
     <div className="min-h-screen flex" style={{ background: "#f8f5f0" }}>
       {/* Left brand panel */}
-      <motion.div className="hidden lg:flex flex-col justify-between w-1/2 p-16" style={{ background: "#fcd020" }}
+      <motion.div className="hidden lg:flex relative items-center justify-center w-1/2 min-h-screen overflow-hidden bg-[#fcd020] p-8 xl:p-12"
         initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}>
-        <Link href="/" className="text-2xl font-black tracking-tighter text-[#1a1c1c] uppercase">LoqMart</Link>
-        <div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#1a1c1c]/45 mb-4">Made in India, for India</p>
-          <motion.h2 className="text-[48px] font-extrabold text-[#1a1c1c] tracking-tight leading-tight mb-5"
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }}>
-            India's Own<br /><span className="opacity-35">Marketplace.</span>
-          </motion.h2>
-          <p className="text-[#1a1c1c]/55 text-[15px] max-w-sm leading-relaxed">
-            GST-verified sellers. State-tagged products. Swadeshi Ranked. Supporting artisans across all 36 states.
-          </p>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck size={15} className="text-[#1a1c1c]/35" />
-          <span className="text-[#1a1c1c]/45 text-[12px] font-medium">Bank-grade encryption · No spam</span>
-        </div>
+        <img
+          src="/images/LoqMart%E2%80%99s%20Vibrant%20India%20Marketplace%202.png"
+          alt="LoqMart illustration celebrating India's regional makers and marketplace"
+          fetchPriority="high"
+          className="h-full w-full max-h-[92vh] object-contain"
+        />
       </motion.div>
 
       {/* Right form panel */}
