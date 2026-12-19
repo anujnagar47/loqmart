@@ -472,3 +472,29 @@ table :is(th, td) {
 @media (prefers-reduced-motion: reduce) {
   .loq-icon--interactive *, .loq-icon--interactive:hover * { animation: none !important; transition: none !important; }
 }
+@keyframes regional-craft-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.regional-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.regional-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  animation: regional-craft-marquee 110s linear infinite;
+}
+
+.regional-marquee:hover .regional-marquee-track,
+.regional-marquee:focus-within .regional-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regional-marquee-track { animation: none; }
+}
