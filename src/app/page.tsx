@@ -6,7 +6,7 @@ import { RecentlyViewedRow } from "@/components/recently-viewed-row"
 import { StateFeed } from "@/components/state-feed"
 import { BlogPreview } from "@/components/blog-preview"
 import { fetchProductsList } from "@/lib/products"
-import { CraftShowcase } from "@/components/craft-showcase"
+import { CraftShowcase, RegionalProductMarquee } from "@/components/craft-showcase"
 import { IndiaMap } from "@/components/map/IndiaMap"
 import { SponsoredSlot } from "@/components/sponsored-slot"
 import type { Product } from "@/types/database"
@@ -85,6 +85,7 @@ export default async function HomePage() {
       <StateFeed excludeIds={[...seenProductIds]} />
       <IndiaMap />
       <BlogPreview />
+      <RegionalProductMarquee />
     </>
   )
 }
