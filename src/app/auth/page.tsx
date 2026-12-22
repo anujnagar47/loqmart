@@ -201,20 +201,20 @@ function AuthPageContent() {
   }
 
   return (
-    <div className="min-h-screen flex" style={{ background: "#f8f5f0" }}>
+    <div className="min-h-screen flex flex-col lg:flex-row overflow-x-hidden" style={{ background: "#f8f5f0" }}>
       {/* Left brand panel */}
-      <motion.div className="hidden lg:flex relative items-center justify-center w-1/2 min-h-screen overflow-hidden bg-[#fcd020] p-8 xl:p-12"
+      <motion.div className="relative flex w-full h-[34vh] min-h-[220px] max-h-[380px] shrink-0 items-center justify-center overflow-hidden bg-[#fcd020] p-3 sm:h-[40vh] sm:max-h-[440px] lg:h-auto lg:min-h-screen lg:max-h-none lg:w-1/2 lg:shrink lg:p-8 xl:p-12"
         initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, ease: "easeOut" }}>
         <img
           src="/images/LoqMart%E2%80%99s%20Vibrant%20India%20Marketplace%202.png"
           alt="LoqMart illustration celebrating India's regional makers and marketplace"
           fetchPriority="high"
-          className="h-full w-full max-h-[92vh] object-contain"
+          className="h-full w-full object-contain"
         />
       </motion.div>
 
       {/* Right form panel */}
-      <motion.div className="flex-1 flex items-center justify-center p-6 sm:p-10 overflow-y-auto"
+      <motion.div className="flex min-h-[60vh] w-full flex-1 items-center justify-center overflow-y-auto p-6 sm:p-10 lg:min-h-screen lg:w-1/2"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15, duration: 0.35 }}>
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden text-2xl font-black tracking-tighter text-[#1a1c1c] uppercase block mb-8">LoqMart</Link>
