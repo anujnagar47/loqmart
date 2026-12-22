@@ -1,31 +1,33 @@
 "use client"
 
-import { BadgeCheck, MapPin, Shield, Truck, Star, Award, Package, CreditCard } from "lucide-react"
-
-const items = [
-  { icon: BadgeCheck, text: "GST Verified Sellers" },
-  { icon: MapPin,     text: "State-Tagged Products" },
-  { icon: CreditCard, text: "Secure Razorpay Payments" },
-  { icon: Shield,     text: "Swadeshi Ranked" },
-  { icon: Truck,      text: "Pan-India Delivery" },
-  { icon: Star,       text: "Buyer Protection" },
-  { icon: Award,      text: "100% Made in India" },
-  { icon: Package,    text: "Easy Returns" },
-]
+import Link from "next/link"
+import { LoqIcon, type LoqIconName } from "@/components/loq-icon"
+import { useLanguage } from "@/lib/i18n/LanguageContext"
 
 export function TrustBar() {
-  const doubled = [...items, ...items]
+  const { t } = useLanguage()
+  const items = [
+    { icon: "craft-threads" as LoqIconName, text: t("trustBar.madeInIndia"), href: "/category" },
+    { icon: "origin-pin" as LoqIconName, text: t("trustBar.stateTagged"), href: "/india-map" },
+    { icon: "secure-payment" as LoqIconName, text: t("trustBar.securePayments"), href: "/how-to-buy" },
+  ]
+
   return (
-    <div className="bg-[#f3f3f3] border-y border-[#eeeeee] py-3 overflow-hidden">
-      <div className="flex items-center gap-0 animate-marquee whitespace-nowrap" style={{ willChange: "transform" }}>
-        {doubled.map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-2.5 mx-8 text-sm font-semibold text-[#1a1c1c]/60 shrink-0">
-            <item.icon className="w-3.5 h-3.5 text-[#725c00] shrink-0" />
-            {item.text}
-            <span className="mx-4 text-[#1a1c1c]/20">·</span>
-          </span>
+    <section aria-label="Shopping information" className="border-y border-[#e8e4da] bg-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-3">
+        {items.map(({ icon, text, href }, index) => (
+          <Link
+            key={text}
+            href={href}
+            className={`flex min-h-14 items-center gap-2.5 px-3 py-3 text-xs font-semibold leading-4 text-[#4B5563] sm:px-5 sm:text-sm ${
+              index < items.length - 1 ? "sm:border-r sm:border-[#e8e4da]" : ""
+            } ${index < items.length - 1 ? "border-b border-[#e8e4da] sm:border-b-0" : ""} transition-colors hover:bg-[#ffffff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#EAB308]`}
+          >
+          <LoqIcon name={icon} className="h-6 w-6 shrink-0" />
+            <span>{text}</span>
+          </Link>
         ))}
       </div>
-    </div>
+    </section>
   )
 }

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { sanitizeInternalPath } from "@/lib/navigation"
 
 // Handles the redirect back from Supabase OAuth (Google, etc). Without this route
 // the "code" in the URL is never exchanged for a session, so OAuth login silently fails.
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get("code")
-  const next = searchParams.get("next") || "/account"
+  const next = sanitizeInternalPath(searchParams.get("next")) || "/account"
 
   if (!code) {
     return NextResponse.redirect(`${origin}/auth?error=oauth_missing_code`)
@@ -33,8 +34,8 @@ export async function GET(request: Request) {
     await supabase.from("loqcoin_balances").insert({ user_id: user.id, balance: 0, lifetime_earned: 0, lifetime_redeemed: 0 })
   }
 
-  const role = existing?.role
-  const destination = role === "admin" || role === "sub_admin" ? "/admin" : next
+  const role = existing?.role || (user.user_metadata?.role === "seller" ? "seller" : "buyer")
+  const destination = role === "admin" || role === "sub_admin" ? "/admin" : role === "seller" ? "/seller" : next
 
   return NextResponse.redirect(`${origin}${destination}`)
 }

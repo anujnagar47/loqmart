@@ -1,52 +1,47 @@
 import type { Metadata } from "next"
 import { createServiceClient } from "@/lib/supabase/admin"
-import { CategoryClient } from "./CategoryClient"
-import type { Product } from "@/types/database"
+import { fetchProductsList, parseProductListSearchParams } from "@/lib/products"
+import { ProductListingClient } from "@/components/product-listing/ProductListingClient"
+import { CategoryDirectory, type CategoryDirectoryItem } from "@/components/product-listing/CategoryDirectory"
 
 export const metadata: Metadata = {
-  title: "Shop Handmade & Machine-Made Products | LoqMart",
-  description: "Browse verified handmade crafts and machine-made products from Indian sellers, filterable by state, price and category.",
+  title: "Indian Crafts, Handlooms & Regional Goods | LoqMart",
+  description: "Explore regional Indian crafts, heritage textiles, artisan pottery, fine art, metalwork and origin-led foods.",
 }
 
-async function fetchInitialProducts(mode: "handmade" | "machine_made", search: string): Promise<Product[]> {
-  try {
+type SearchParams = Record<string, string | undefined>
+
+export default async function CategoryPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const sp = await searchParams
+
+  if (Object.keys(sp).length === 0) {
     const supabase = createServiceClient()
-    let query = supabase
-      .from("products")
-      .select("*, sellers(id, business_name, swadeshi_rank, state_code), categories(id, name, slug)")
-      .eq("approval_status", "approved")
-      .eq("mode", mode)
-      .order("rating", { ascending: false })
-      .range(0, 99)
+    const { data } = await supabase
+      .from("categories")
+      .select("id, name, slug, description, image_url, mode, product_count")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true })
+      .limit(48)
 
-    if (search) query = query.ilike("name", `%${search.slice(0, 100)}%`)
-
-    const { data, error } = await query
-    if (error) { console.error("Category initial fetch error:", error); return [] }
-    return data || []
-  } catch (err) {
-    console.error("Category initial fetch failed:", err)
-    return []
+    return <CategoryDirectory categories={(data || []) as CategoryDirectoryItem[]} />
   }
-}
 
-export default async function CategoryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ mode?: string; search?: string }>
-}) {
-  const params = await searchParams
-  const mode = params.mode === "machine_made" ? "machine_made" : "handmade"
-  const search = params.search || ""
+  const params = parseProductListSearchParams(sp)
+  const result = await fetchProductsList(params)
 
-  const initialProducts = await fetchInitialProducts(mode, search)
+  const eyebrow = params.mode === "handmade" ? "Artisan Crafts" : params.mode === "machine_made" ? "Contemporary Craft" : "Regional Craft & Heritage"
+  const title = sp.search
+    ? `Search: "${sp.search}"`
+    : params.mode === "handmade" ? "Handcrafted Collection" : params.mode === "machine_made" ? "Contemporary Crafted Collection" : "Explore Indian Crafts"
 
   return (
-    <CategoryClient
-      key={`${mode}:${search}`}
-      initialProducts={initialProducts}
-      initialMode={mode}
-      initialSearch={search}
+    <ProductListingClient
+      key={JSON.stringify(sp)}
+      title={title}
+      eyebrow={eyebrow}
+      initialProducts={result.products}
+      initialTotal={result.total}
+      initialError={Boolean(result.error)}
     />
   )
 }

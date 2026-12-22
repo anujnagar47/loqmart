@@ -3,14 +3,15 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
-  LayoutDashboard, Users, Package, ShoppingCart, BarChart3, Tag, FileText, LogOut,
+  LayoutDashboard, Users, Package, ShoppingCart, BarChart3, Tag, FileText,
   Shield, MapPin, IndianRupee, Percent, RotateCcw, AlertTriangle, Star, ClipboardList,
-  MessageSquare, ChevronRight, Settings, Bell,
+  MessageSquare, ChevronRight, Settings, Bell, Eye, Heart, Activity,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import React, { useState, useEffect } from "react"
+import { LoqIcon, type LoqIconName } from "@/components/loq-icon"
 
-interface NavItem { href: string; icon: React.ElementType; label: string; exact?: boolean }
+interface NavItem { href: string; icon: React.ElementType; label: string; exact?: boolean; craft?: LoqIconName }
 interface NavGroup { label: string | null; items: NavItem[] }
 
 const NAV_GROUPS: NavGroup[] = [
@@ -18,12 +19,19 @@ const NAV_GROUPS: NavGroup[] = [
     label: null,
     items: [
       { href: "/admin",            icon: LayoutDashboard, label: "Overview", exact: true },
+      { href: "/admin#telemetry", icon: Activity, label: "Live Telemetry" },
+      { href: "/admin#product-traffic", icon: Eye, label: "Product Traffic" },
+      { href: "/admin#customer-carts", icon: Heart, label: "Carts & Wishlists" },
+      { href: "/admin/ads", icon: Tag, label: "Ad & Sponsored Slots" },
+      { href: "/admin/sellers", icon: Shield, label: "Seller & Catalog Approvals", craft: "artisan-seal" },
+      { href: "/admin/requests", icon: ClipboardList, label: "Purchase Requests" },
+      { href: "/admin/orders", icon: ShoppingCart, label: "Orders" },
     ],
   },
   {
     label: "Operations",
     items: [
-      { href: "/admin/sellers",    icon: Shield,          label: "Sellers"   },
+      { href: "/admin/sellers",    icon: Shield,          label: "Sellers", craft: "seller-studio" },
       { href: "/admin/products",   icon: Package,         label: "Products"  },
       { href: "/admin/orders",     icon: ShoppingCart,    label: "Orders"    },
       { href: "/admin/users",      icon: Users,           label: "Users"     },
@@ -44,6 +52,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: "Analytics",
     items: [
       { href: "/admin/analytics",  icon: BarChart3,       label: "Analytics"   },
+      { href: "/admin/ads",        icon: Tag,             label: "Sponsored Ads" },
       { href: "/admin/trust",      icon: Star,            label: "Trust & Rank" },
       { href: "/admin/logs",       icon: ClipboardList,   label: "Audit Logs"  },
     ],
@@ -58,7 +67,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "System",
     items: [
-      { href: "/admin/settings",   icon: Settings,        label: "Settings"    },
+      { href: "/admin/settings",   icon: Settings,        label: "Settings", craft: "precision-compass" },
     ],
   },
 ]
@@ -76,7 +85,7 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
   const handleLogout = async () => {
     const supabase = createClient()
     await supabase.auth.signOut()
-    router.push("/auth")
+    router.push("/login")
   }
 
   const isActive = (href: string, exact?: boolean) =>
@@ -91,25 +100,25 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
     <aside
       className="w-56 shrink-0 h-full flex flex-col select-none relative"
       style={{
-        background: "linear-gradient(180deg, #161818 0%, #111313 60%, #0e1010 100%)",
+        background: "linear-gradient(180deg, #151515 0%, #151515 60%, #0C0C0C 100%)",
         borderRight: "1px solid rgba(255,255,255,0.06)",
       }}
     >
       {/* Subtle yellow orb at top */}
       <div
         className="absolute top-0 left-0 w-full h-32 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at 50% -10%, rgba(252,208,32,0.07) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(ellipse at 50% -10%, rgba(250,204,21,0.07) 0%, transparent 70%)" }}
       />
 
       {/* Logo */}
       <div className="relative px-5 pt-5 pb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
         <Link href="/" className="block group">
           <span className="text-lg font-black tracking-tighter text-white uppercase leading-none">
-            Loq<span className="text-[#fcd020]">Mart</span>
+            Loq<span className="text-[#FACC15]">Mart</span>
           </span>
-          <div className="h-[2px] w-0 group-hover:w-full bg-[#fcd020] transition-all duration-300 mt-0.5 rounded-full" />
+          <div className="h-[2px] w-0 group-hover:w-full bg-[#FACC15] transition-all duration-300 mt-0.5 rounded-full" />
         </Link>
-        <p className="text-[8.5px] font-black uppercase tracking-[0.18em] mt-1.5" style={{ color: "rgba(252,208,32,0.55)" }}>
+        <p className="text-[8.5px] font-black uppercase tracking-[0.18em] mt-1.5" style={{ color: "rgba(250,204,21,0.55)" }}>
           {stateScope ? `${stateScope} Sub-Admin` : "Admin Console"}
         </p>
       </div>
@@ -141,7 +150,7 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
 
             {!collapsed[group.label!] && (
               <div className="space-y-0.5">
-                {group.items.map(({ href, icon: Icon, label, exact }, idx) => {
+                {group.items.map(({ href, icon: Icon, label, exact, craft }, idx) => {
                   const active = isActive(href, exact)
                   return (
                     <Link
@@ -152,14 +161,14 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
                         active ? "" : "ag-slide-up",
                         active ? "" : `ag-d${Math.min(idx * 50, 300)}`,
                         active
-                          ? "ag-active-glow text-[#1a1c1c] font-black"
+                          ? "ag-active-glow text-[#151515] font-black"
                           : "hover:text-white",
                       ].join(" ")}
                       style={
                         active
                           ? {
-                              background: "linear-gradient(135deg, #fcd020 0%, #edc204 100%)",
-                              color: "#1a1c1c",
+                              background: "linear-gradient(135deg, #FACC15 0%, #CA8A04 100%)",
+                              color: "#151515",
                             }
                           : {
                               color: "rgba(255,255,255,0.45)",
@@ -179,11 +188,11 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
                         }
                       }}
                     >
-                      <Icon size={13} className="shrink-0" />
+                      {craft ? <LoqIcon name={craft} className="h-[18px] w-[18px] shrink-0 text-white" /> : <Icon size={13} className="shrink-0" />}
                       <span>{label}</span>
                       {active && (
                         <span
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-[#1a1c1c]/40"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-[#151515]/40"
                         />
                       )}
                     </Link>
@@ -203,12 +212,12 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
         <div className="flex items-center gap-2.5 px-1 mb-2">
           {/* Avatar with ring for admin */}
           <div className="relative shrink-0">
-            <div className="w-7 h-7 rounded-full bg-[#fcd020] flex items-center justify-center text-[#1a1c1c] text-[10px] font-black">
+            <div className="w-7 h-7 rounded-full bg-[#FACC15] flex items-center justify-center text-[#151515] text-[10px] font-black">
               {initials}
             </div>
             {!stateScope && mounted && (
               <span
-                className="absolute inset-[-2px] rounded-full border border-[#fcd020]/30 ag-pulse"
+                className="absolute inset-[-2px] rounded-full border border-[#FACC15]/30 ag-pulse"
                 style={{ pointerEvents: "none" }}
               />
             )}
@@ -223,8 +232,8 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
 
         {stateScope && (
           <div className="flex items-center gap-1.5 px-1 mb-2">
-            <MapPin size={9} className="text-[#fcd020] shrink-0" />
-            <span className="text-[9px] text-[#fcd020] font-bold">{stateScope} scope only</span>
+            <MapPin size={9} className="text-[#FACC15] shrink-0" />
+            <span className="text-[9px] text-[#FACC15] font-bold">{stateScope} scope only</span>
           </div>
         )}
 
@@ -241,7 +250,7 @@ export function AdminSidebar({ adminName, adminEmail, stateScope }: Props) {
             ;(e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.32)"
           }}
         >
-          <LogOut size={11} />
+          <LoqIcon name="carved-door" className="h-5 w-5 text-white" />
           Sign Out
         </button>
       </div>

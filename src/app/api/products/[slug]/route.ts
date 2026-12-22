@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/admin"
+import { rankRecommendations, type RecommendationItem } from "@/lib/recommendationEngine"
+import { withoutUnavailableProductImages } from "@/lib/product-images"
 
 export async function GET(
   request: Request,
@@ -36,20 +38,38 @@ export async function GET(
       .order("created_at", { ascending: false })
       .limit(20)
 
-    // Fetch related products (same category, same state, approved)
-    const { data: related } = await supabase
+    // Fetch variants (flat list — sort_order then name)
+    const { data: variants } = await supabase
+      .from("product_variants")
+      .select("*")
+      .eq("product_id", product.id)
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true })
+
+    // Fetch Q&A with nested answers
+    const { data: questions } = await supabase
+      .from("product_questions")
+      .select("*, users(full_name), product_answers(*, users(full_name))")
+      .eq("product_id", product.id)
+      .order("created_at", { ascending: false })
+      .limit(50)
+
+    // Rank a bounded pool across categories using product type, price,
+    // review quality, and regional craft signals.
+    const { data: relatedPool } = await supabase
       .from("products")
-      .select("id, name, slug, price, mrp, images, mode, state_code, rating, review_count, sold_count, tags")
+      .select("id, name, slug, price, mrp, stock, images, mode, state_code, rating, review_count, sold_count, tags, category_id, specifications, categories(id, name, slug), sellers(id, business_name, swadeshi_rank, state_code)")
       .eq("approval_status", "approved")
-      .eq("category_id", product.category_id)
       .neq("id", product.id)
-      .limit(8)
+      .order("rating", { ascending: false })
+      .limit(120)
+    const related = rankRecommendations(product as RecommendationItem, (relatedPool || []) as RecommendationItem[], 8).map(row => row.item)
 
     // Fetch more from same state (only if state_code is set)
     const sameStateQuery = product.state_code
       ? await supabase
           .from("products")
-          .select("id, name, slug, price, mrp, images, mode, state_code, rating, review_count, sold_count, tags")
+          .select("id, name, slug, price, mrp, stock, images, mode, state_code, rating, review_count, sold_count, tags, sellers(id, business_name, swadeshi_rank, state_code)")
           .eq("approval_status", "approved")
           .eq("state_code", product.state_code)
           .neq("id", product.id)
@@ -58,10 +78,12 @@ export async function GET(
     const { data: sameState } = sameStateQuery
 
     return NextResponse.json({
-      product,
+      product: withoutUnavailableProductImages(product),
       reviews: reviews || [],
-      relatedProducts: related || [],
-      sameStateProducts: sameState || [],
+      relatedProducts: (related || []).map(withoutUnavailableProductImages),
+      sameStateProducts: (sameState || []).map(withoutUnavailableProductImages),
+      variants: variants || [],
+      questions: questions || [],
     })
   } catch (error) {
     console.error("Product detail API error:", error)

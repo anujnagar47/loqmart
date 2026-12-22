@@ -1,642 +1,416 @@
-﻿"use client";
+"use client"
 
-import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
-import { Tooltip } from 'react-tooltip';
-import * as topojson from 'topojson-client';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, MapPin, Users, Package, Search, X, Globe, ArrowRight, Star, TrendingUp } from 'lucide-react';
-import styles from './IndiaMap.module.css';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import type { KeyboardEvent } from "react"
+import Link from "next/link"
+import { ComposableMap, Geographies, Geography } from "react-simple-maps"
+import * as topojson from "topojson-client"
+import { ArrowRight, BookOpen, MapPin, Package, Search, X } from "lucide-react"
+import { INDIA_STATE_BY_NAME, INDIA_STATE_DATA, type IndiaStateData } from "@/lib/indiaStateData"
+import { STATE_MAP_IMAGES, stateStoryByCode } from "@/lib/state-stories"
+import { CATALOG_PRODUCTS } from "@/lib/catalog-search"
+import styles from "./IndiaMap.module.css"
+import { productFallbackImage } from "@/lib/product-images"
+import type { Geography as MapGeography } from "react-simple-maps"
 
-const INDIA_TOPO_JSON = "/maps/india-topo.json";
-
-const STATE_CODE_MAP: Record<string, string> = {
-  "Andaman and Nicobar Islands": "AN",
-  "Andhra Pradesh": "AP",
-  "Arunachal Pradesh": "AR",
-  "Assam": "AS",
-  "Bihar": "BR",
-  "Chandigarh": "CH",
-  "Chhattisgarh": "CT",
-  "Dadra and Nagar Haveli": "DN",
-  "Daman and Diu": "DD",
-  "Delhi": "DL",
-  "Goa": "GA",
-  "Gujarat": "GJ",
-  "Haryana": "HR",
-  "Himachal Pradesh": "HP",
-  "Jammu and Kashmir": "JK",
-  "Jharkhand": "JH",
-  "Karnataka": "KA",
-  "Kerala": "KL",
-  "Ladakh": "LA",
-  "Lakshadweep": "LD",
-  "Madhya Pradesh": "MP",
-  "Maharashtra": "MH",
-  "Manipur": "MN",
-  "Meghalaya": "ML",
-  "Mizoram": "MZ",
-  "Nagaland": "NL",
-  "Odisha": "OR",
-  "Puducherry": "PY",
-  "Punjab": "PB",
-  "Rajasthan": "RJ",
-  "Sikkim": "SK",
-  "Tamil Nadu": "TN",
-  "Telangana": "TG",
-  "Tripura": "TR",
-  "Uttar Pradesh": "UP",
-  "Uttarakhand": "UA",
-  "West Bengal": "WB",
-};
+const INDIA_TOPO_JSON = "/maps/india-topo.json"
 
 interface StateStats {
-  stateName: string;
-  stateCode: string;
-  artisanCount: number;
-  productCount: number;
+  stateName: string
+  stateCode: string
+  artisanCount: number
+  productCount: number
 }
 
-interface StateInfo {
-  stateName: string;
-  artisans: string;
-  products: string;
-  districts: string;
-  description: string;
-  crafts: string[];
-  featured?: boolean;
-  trend?: string;
+interface MapProduct {
+  id: string
+  name: string
+  slug: string
+  price: number
+  images?: string[]
+  categories?: { id: string; name: string; slug: string } | null
+  category?: { id: string; name: string; slug: string } | null
+  catalogOnly?: boolean
 }
 
-const STATIC_STATE_DATA: Record<string, StateInfo> = {
-  "Andhra Pradesh": { stateName: "Andhra Pradesh", artisans: "85K+", products: "32K+", districts: "26", description: "Rich heritage of Kalamkari, Pochampally ikat, and Bidriware.", crafts: ["Kalamkari", "Pochampally Ikat", "Bidriware"], trend: "+19%", featured: false },
-  "Arunachal Pradesh": { stateName: "Arunachal Pradesh", artisans: "22K+", products: "8K+", districts: "25", description: "Diverse tribal crafts, bamboo, and woven textiles.", crafts: ["Tribal Weaving", "Bamboo Crafts", "Wood Carving"], featured: false },
-  "Assam": { stateName: "Assam", artisans: "48K+", products: "18K+", districts: "33", description: "Known for Muga silk, Assam tea, and bamboo crafts.", crafts: ["Muga Silk", "Assam Tea", "Bamboo Crafts"], trend: "+19%", featured: false },
-  "Bihar": { stateName: "Bihar", artisans: "75K+", products: "25K+", districts: "38", description: "Famous for Madhubani paintings and Bhagalpur silk.", crafts: ["Madhubani Paintings", "Bhagalpur Silk", "Paper Machie"], trend: "+29%", featured: false },
-  "Chhattisgarh": { stateName: "Chhattisgarh", artisans: "42K+", products: "16K+", districts: "33", description: "Home to tribal art, bell metal craft, and Dokra art.", crafts: ["Dokra Art", "Bell Metal", "Tribal Art"], trend: "+28%", featured: false },
-  "Delhi": { stateName: "Delhi", artisans: "120K+", products: "45K+", districts: "11", description: "A melting pot of crafts from across India with modern artisans.", crafts: ["Contemporary Crafts", "Jewelry", "Textiles"], featured: false, trend: "+35%" },
-  "Goa": { stateName: "Goa", artisans: "12K+", products: "4.5K+", districts: "2", description: "Portuguese-influenced crafts and Feni-inspired art.", crafts: ["Tile Art", "Feni Artifacts", "Crochet Lace"], featured: false },
-  "Gujarat": { stateName: "Gujarat", artisans: "120K+", products: "38K+", districts: "33", description: "Rich heritage of Bandhani, Patola, and Block printing traditions.", crafts: ["Bandhani", "Patola Sarees", "Block Printing"], trend: "+18%", featured: false },
-  "Haryana": { stateName: "Haryana", artisans: "38K+", products: "15K+", districts: "22", description: "Known for pottery, Durrie weaving, and leather crafts.", crafts: ["Pottery", "Durrie Weaving", "Leather Craft"], trend: "+11%", featured: false },
-  "Himachal Pradesh": { stateName: "Himachal Pradesh", artisans: "28K+", products: "11K+", districts: "12", description: "Known for woolen crafts, Chamba rumal, and wooden toys.", crafts: ["Woolen Crafts", "Chamba Rumal", "Wooden Toys"], trend: "+16%", featured: false },
-  "Jammu and Kashmir": { stateName: "Jammu and Kashmir", artisans: "35K+", products: "14K+", districts: "20", description: "Pashmina shawls, saffron, and intricate woodwork.", crafts: ["Pashmina Shawls", "Saffron", "Walnut Wood Carving"], trend: "+42%", featured: true },
-  "Jharkhand": { stateName: "Jharkhand", artisans: "35K+", products: "12K+", districts: "24", description: "Home to tribal crafts, Pattachitra, and bamboo work.", crafts: ["Tribal Crafts", "Pattachitra", "Bamboo Work"], trend: "+24%", featured: false },
-  "Karnataka": { stateName: "Karnataka", artisans: "95K+", products: "28K+", districts: "30", description: "Home to exquisite silk sarees and sandalwood carvings.", crafts: ["Bangalore Silk", "Sandalwood Carving", "Channapatna Toys"], trend: "+15%", featured: false },
-  "Kerala": { stateName: "Kerala", artisans: "65K+", products: "22K+", districts: "14", description: "Known for Kasavu sarees, coir products, and Kathakali masks.", crafts: ["Kasavu Sarees", "Coir Products", "Kathakali Masks"], trend: "+12%", featured: false },
-  "Madhya Pradesh": { stateName: "Madhya Pradesh", artisans: "92K+", products: "30K+", districts: "52", description: "Famous for Bagh prints, Gond art, and handwoven fabrics.", crafts: ["Bagh Prints", "Gond Art", "Handwoven Fabrics"], trend: "+22%", featured: false },
-  "Maharashtra": { stateName: "Maharashtra", artisans: "180K+", products: "52K+", districts: "36", description: "From Paithani sarees to Warli paintings, Maharashtra has it all.", crafts: ["Paithani Sarees", "Warli Paintings", "Bidriware"], trend: "+31%", featured: false },
-  "Manipur": { stateName: "Manipur", artisans: "18K+", products: "6K+", districts: "16", description: "Rich weaving traditions and bamboo crafts.", crafts: ["Phanek Weaving", "Bamboo Crafts", "Handloom"], featured: false },
-  "Meghalaya": { stateName: "Meghalaya", artisans: "22K+", products: "7K+", districts: "11", description: "Bamboo and cane crafts with tribal artistry.", crafts: ["Bamboo Crafts", "Cane Work", "Tribal Weaving"], featured: false },
-  "Odisha": { stateName: "Odisha", artisans: "68K+", products: "24K+", districts: "30", description: "Known for Pattachitra, silver filigree, and appliqué work.", crafts: ["Pattachitra", "Silver Filigree", "Appliqué Work"], trend: "+17%", featured: false },
-  "Punjab": { stateName: "Punjab", artisans: "45K+", products: "18K+", districts: "22", description: "Famous for Phulkari, jutti, and wood carving traditions.", crafts: ["Phulkari", "Punjabi Jutti", "Wood Carving"], trend: "+14%", featured: false },
-  "Rajasthan": { stateName: "Rajasthan", artisans: "150K+", products: "45K+", districts: "33", description: "The land of kings, famous for blue pottery, block prints, and handwoven textiles.", crafts: ["Blue Pottery", "Block Printing", "Handwoven Textiles"], trend: "+23%", featured: true },
-  "Tamil Nadu": { stateName: "Tamil Nadu", artisans: "110K+", products: "35K+", districts: "38", description: "Famous for Kanchipuram silk, Temple jewelry, and bronze sculptures.", crafts: ["Kanchipuram Silk", "Temple Jewelry", "Bronze Sculptures"], trend: "+27%", featured: true },
-  "Telangana": { stateName: "Telangana", artisans: "70K+", products: "25K+", districts: "33", description: "Historic Nizam crafts, Kalamkari, and Pochampally ikat.", crafts: ["Kalamkari", "Pochampally Ikat", "Bidriware"], trend: "+21%", featured: false },
-  "Uttar Pradesh": { stateName: "Uttar Pradesh", artisans: "200K+", products: "65K+", districts: "75", description: "Varanasi silk, Lucknowi chikankari, and brassware excellence.", crafts: ["Banarasi Silk", "Chikankari", "Brassware"], trend: "+35%", featured: true },
-  "Uttarakhand": { stateName: "Uttarakhand", artisans: "32K+", products: "12K+", districts: "13", description: "Famous for Aipan art, wooden craft, and Ayurvastra.", crafts: ["Aipan Art", "Wooden Craft", "Ayurvastra"], trend: "+13%", featured: false },
-  "West Bengal": { stateName: "West Bengal", artisans: "98K+", products: "30K+", districts: "23", description: "Home to Baluchari sarees, Dhokra art, and terracotta crafts.", crafts: ["Baluchari Sarees", "Dhokra Art", "Terracotta"], trend: "+21%", featured: false },
-};
+function catalogHref(state: IndiaStateData) {
+  return `/catalog?state=${encodeURIComponent(state.filterCodes[0] || state.id)}`
+}
 
-const DEFAULT_STATES = ["Rajasthan", "Uttar Pradesh", "Karnataka", "Maharashtra", "Tamil Nadu", "West Bengal", "Gujarat", "Kerala", "Assam", "Odisha"];
+function StatePreview({
+  state,
+  stats,
+  products,
+  loadingProducts,
+  close,
+}: {
+  state: IndiaStateData
+  stats?: StateStats
+  products: MapProduct[]
+  loadingProducts: boolean
+  close: () => void
+}) {
+  const story = state.filterCodes.map((code) => stateStoryByCode(code)).find((item) => item?.image)
+  const heritageImage = state.filterCodes.map((code) => STATE_MAP_IMAGES[code]).find(Boolean)
+  const [heroIndex, setHeroIndex] = useState(0)
+  // Use only images that are already shipped. State banner URLs stay in the
+  // upload checklist, but avoid requesting absent files until they exist.
+  const heroCandidates = [...new Set([story?.image, heritageImage?.src].filter((src): src is string => Boolean(src)))]
+  const categoryCounts = new Map<string, { id: string; name: string; count: number }>()
+  for (const product of products) {
+    const category = product.categories || product.category
+    if (!category?.id || !category.name) continue
+    const current = categoryCounts.get(category.id)
+    categoryCounts.set(category.id, { id: category.id, name: category.name, count: (current?.count || 0) + 1 })
+  }
+  const topCategories = [...categoryCounts.values()].sort((a, b) => b.count - a.count).slice(0, 3)
+  const catalogProducts = CATALOG_PRODUCTS.filter((product) => state.filterCodes.includes(product.state_code || ""))
+  const productCount = (stats?.productCount || 0) + catalogProducts.length
+  const tagline = state.crafts.slice(0, 2).join(" & ")
 
-function getStateCode(stateName: string): string {
-  return STATE_CODE_MAP[stateName] || stateName.toUpperCase().slice(0, 2);
+  return (
+    <article className={styles.previewCard}>
+      <header className={styles.previewHeader}>
+        {heroCandidates[heroIndex] ? <img className={styles.previewHeroImage} src={heroCandidates[heroIndex]} alt={`${state.name} regional craft heritage`} onError={() => setHeroIndex((index) => index + 1)} /> : <div className={styles.previewHeroFallback} aria-label={`Regional craft heritage from ${state.name}`}><span>{state.name}</span><small>{tagline}</small></div>}
+        <div className={styles.previewHeroScrim} />
+        <button type="button" className={styles.previewClose} onClick={close} aria-label="Close state preview"><X size={17} /></button>
+        <p className={styles.previewEyebrow}>Regional collection</p>
+        <div className={styles.previewTitleRow}><h2>{state.name}</h2><span className={styles.countBadge}><Package size={13} />{productCount.toLocaleString("en-IN")} products</span></div>
+        <p className={styles.previewTagline}>{state.name} <span>•</span> {tagline}</p>
+      </header>
+      <div className={styles.previewBody}>
+        {topCategories.length > 0 && <div className={styles.categoryPills} aria-label={`Top product categories in ${state.name}`}>
+          {topCategories.map((category, index) => <Link key={category.id} href={`/catalog?state=${encodeURIComponent(state.filterCodes[0] || state.id)}&category=${encodeURIComponent(category.id)}`} className={`${styles.categoryPill} ${styles[`categoryPill${index + 1}`]}`}>
+            {category.name}
+          </Link>)}
+        </div>}
+        <div className={styles.trendingSection}>
+          <div className={styles.trendingHeading}><span>Featured products</span><Package size={14} aria-hidden="true" /></div>
+          {loadingProducts ? <p className={styles.trendingEmpty}>Loading products from {state.name}…</p> : products.length ? (
+            <div className={styles.productMiniGrid}>
+              {products.slice(0, 3).map((product) => <Link href={product.catalogOnly ? `/catalog/${product.slug}` : `/product/${product.slug}`} key={product.id} className={styles.productMiniCard}>
+                <span className={styles.productMiniImage}><img src={product.images?.[0] || productFallbackImage(product.name)} alt="" loading="lazy" onError={event => { if (event.currentTarget.dataset.fallback) return; event.currentTarget.dataset.fallback = "true"; event.currentTarget.src = productFallbackImage(product.name) }} /></span>
+                <span className={styles.productMiniName}>{product.name}</span>
+                <span className={styles.productMiniPrice}>{product.price > 0 ? `₹${product.price.toLocaleString("en-IN")}` : "Price on request"}</span>
+              </Link>)}
+            </div>
+          ) : <p className={styles.trendingEmpty}>No featured products are listed for this state yet.</p>}
+        </div>
+        <div className={styles.craftList} aria-label={`Craft traditions in ${state.name}`}>
+          {state.crafts.slice(0, 3).map((craft) => <span key={craft} className={styles.craftTag}>{craft}</span>)}
+        </div>
+        {(story || heritageImage) && <Link href={story ? `/blog/states/${story.slug}` : `/state/${state.filterCodes[0]?.toLowerCase()}`} className={styles.storyPreview}>
+          <BookOpen size={17} aria-hidden="true" />
+          <span className={styles.storyPreviewText}><strong>{story ? `Read the ${state.name} story` : `Explore ${state.name} heritage`}</strong><small>{story?.focus || heritageImage?.alt}</small></span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>}
+        <Link href={catalogHref(state)} className={styles.exploreButton}>
+          Explore All {state.name} Products <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  )
 }
 
 export function IndiaMap() {
-    const router = useRouter();
-    const [geoData, setGeoData] = useState<any>(null);
-    const [hoveredState, setHoveredState] = useState<string | null>(null);
-    const [selectedState, setSelectedState] = useState<string>("");
-    const [allStates, setAllStates] = useState<string[]>([]);
-    const [searchQuery, setSearchQuery] = useState("");
-    const [isSearchFocused, setIsSearchFocused] = useState(false);
-    const [stateStats, setStateStats] = useState<StateStats[]>([]);
-    const [isLoadingStats, setIsLoadingStats] = useState(true);
+  const [geoData, setGeoData] = useState<object | null>(null)
+  const [hoveredState, setHoveredState] = useState<IndiaStateData | null>(null)
+  const [selectedState, setSelectedState] = useState<IndiaStateData | null>(null)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [stateStats, setStateStats] = useState<StateStats[]>([])
+  const [productsByState, setProductsByState] = useState<Record<string, MapProduct[]>>({})
+  const [productCountsByState, setProductCountsByState] = useState<Record<string, number>>({})
+  const [loadingState, setLoadingState] = useState<string | null>(null)
+  const mapCardRef = useRef<HTMLDivElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
+  const hoverClearRef = useRef<number | null>(null)
+  const pointerAnchorRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
+  const [popoverAnchor, setPopoverAnchor] = useState<{ x: number; y: number } | null>(null)
+  const [popoverPosition, setPopoverPosition] = useState<{ x: number; y: number } | null>(null)
+  const productsCache = useRef(new Map<string, MapProduct[]>())
+  const activeState = hoveredState || selectedState
 
-    useEffect(() => {
-        fetch(INDIA_TOPO_JSON)
-            .then(response => response.json())
-            .then(topology => {
-                if (topology.objects && topology.objects.states) {
-                    const statesGeo = topojson.feature(topology, topology.objects.states) as any;
-                    setGeoData(statesGeo);
-                    const names = statesGeo.features.map((f: any) => f.properties.st_nm).sort();
-                    setAllStates(names);
-                } else {
-                    console.error("Could not find 'states' object in TopoJSON.");
-                }
-            })
-            .catch(err => console.error("Error loading map data:", err));
-    }, []);
+  useEffect(() => {
+    mapCardRef.current?.querySelector("svg")?.setAttribute("preserveAspectRatio", "xMidYMid meet")
+  }, [geoData])
 
-    useEffect(() => {
-        async function fetchStateStats() {
-            try {
-                const response = await fetch('/api/states/stats');
-                if (response.ok) {
-                    const data = await response.json();
-                    setStateStats(data.states || []);
-                }
-            } catch (err) {
-                console.error("Error fetching state stats:", err);
-            } finally {
-                setIsLoadingStats(false);
-            }
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(INDIA_TOPO_JSON, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Map data unavailable")
+        return response.json()
+      })
+      .then((topology) => {
+        const states = topology?.objects?.states
+        if (states) {
+          setGeoData(topojson.feature(topology, states))
         }
-        fetchStateStats();
-    }, []);
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") console.error("Could not load India map:", error)
+      })
+    return () => controller.abort()
+  }, [])
 
-    const handleStateClick = (stateName: string) => {
-        if (stateName) {
-            const slug = stateName.toLowerCase().replace(/\s+/g, '-');
-            router.push(`/state/${slug}`);
-        }
-    };
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch("/api/states/stats", { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => { if (!controller.signal.aborted) setStateStats(data?.states || []) })
+      .catch((error) => { if (error.name !== "AbortError") console.error("Could not load regional inventory:", error) })
+    return () => controller.abort()
+  }, [])
 
-    const handleManualSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const val = e.target.value;
-        setSelectedState(val);
-        if (val) handleStateClick(val);
-    };
+  // Wait briefly before loading regional product previews so pointer movement does not trigger excess requests.
+  useEffect(() => {
+    if (!activeState || productsCache.current.has(activeState.id)) return
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => {
+      setLoadingState(activeState.id)
+      const params = new URLSearchParams({ state: activeState.filterCodes.join(","), sort: "sold_desc", limit: "12", page: "1" })
+      fetch(`/api/products?${params}`, { signal: controller.signal })
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          if (controller.signal.aborted) return
+          const liveProducts = (data?.products || []) as MapProduct[]
+          const catalogProducts = CATALOG_PRODUCTS.filter((product) => activeState.filterCodes.includes(product.state_code || "")).map((product) => ({
+            id: product.slug, slug: product.slug, name: product.name, price: product.price, images: product.images,
+            catalogOnly: true,
+            category: { id: product.specifications.craft_family, name: product.specifications.craft_family, slug: product.specifications.craft_family.toLowerCase().replaceAll(" ", "-") },
+          }))
+          const products = [...liveProducts, ...catalogProducts]
+          productsCache.current.set(activeState.id, products)
+          setProductsByState((current) => ({ ...current, [activeState.id]: products }))
+          setProductCountsByState((current) => ({ ...current, [activeState.id]: Number(data?.total) || 0 }))
+          setLoadingState(null)
+        })
+        .catch((error) => {
+          if (error.name !== "AbortError") setLoadingState(null)
+        })
+    }, 220)
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [activeState])
 
-    const filteredStates = allStates.filter(st => 
-        st.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+  const suggestions = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase()
+    if (!query) return []
+    return INDIA_STATE_DATA.filter((state) =>
+      state.name.toLocaleLowerCase().includes(query) ||
+      state.slug.includes(query.replaceAll(" ", "-")) ||
+      state.crafts.some((craft) => craft.toLocaleLowerCase().includes(query))
+    ).slice(0, 7)
+  }, [searchQuery])
 
-    const featuredStates = DEFAULT_STATES;
+  const getStateStats = useCallback((state: IndiaStateData) =>
+    stateStats.find((stat) => state.filterCodes.includes(stat.stateCode) || stat.stateName.toLocaleLowerCase() === state.name.toLocaleLowerCase()),
+  [stateStats])
 
-    const getStateData = (stateName: string) => {
-        if (STATIC_STATE_DATA[stateName]) {
-            return STATIC_STATE_DATA[stateName];
-        }
-        return {
-            stateName,
-            artisans: "0",
-            products: "0",
-            districts: "0",
-            description: `Explore authentic ${stateName} crafts and handmade products from verified artisans.`,
-            crafts: ["Traditional Crafts"],
-            featured: false,
-        };
-    };
+  const previewStats = (state: IndiaStateData) => {
+    const stats = getStateStats(state)
+    const liveProductCount = productCountsByState[state.id]
+    const catalogProductCount = CATALOG_PRODUCTS.filter((product) => state.filterCodes.includes(product.state_code || "")).length
+    if (!stats && liveProductCount == null && catalogProductCount === 0) return undefined
+    return {
+      stateName: state.name,
+      stateCode: state.id,
+      artisanCount: stats?.artisanCount || 0,
+      productCount: (liveProductCount ?? stats?.productCount ?? 0) + catalogProductCount,
+    }
+  }
 
-    const currentStateData = hoveredState ? getStateData(hoveredState) : null;
+  const setAnchorFromPointer = () => {
+    if (pointerAnchorRef.current.x && pointerAnchorRef.current.y) {
+      setPopoverAnchor(pointerAnchorRef.current)
+      return
+    }
+    const rect = mapCardRef.current?.getBoundingClientRect()
+    if (rect) setPopoverAnchor({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
+  }
 
-    return (
-        <div className={styles.container}>
-            <div className={styles.bgGradient} />
-            <div className={styles.bgPattern} />
-            
-            <div className={styles.particles}>
-                {[...Array(15)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        className={styles.particle}
-                        initial={{ opacity: 0 }}
-                        animate={{ 
-                            opacity: [0, 0.4, 0],
-                            y: [-20, -80],
-                            x: Math.random() * 30 - 15
-                        }}
-                        transition={{
-                            duration: 4 + Math.random() * 2,
-                            repeat: Infinity,
-                            delay: Math.random() * 4,
-                        }}
-                        style={{
-                            left: `${10 + Math.random() * 80}%`,
-                            top: `${60 + Math.random() * 30}%`,
-                        }}
-                    />
-                ))}
-            </div>
+  const previewState = (state: IndiaStateData) => {
+    setSelectedState(state)
+    setHoveredState(null)
+    setSearchQuery(state.name)
+    setSearchOpen(false)
+    setAnchorFromPointer()
+  }
 
-            <motion.div 
-                className={styles.header}
-                initial={{ opacity: 0, y: -30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-            >
-                <motion.div 
-                    className={styles.headerBadge}
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                >
-                    <Globe size={16} />
-                    <span>All 36 States & UTs</span>
-                </motion.div>
-                <h1 className={styles.title}>
-                    Shop India by
-                    <span className={styles.titleGradient}> State</span>
-                </h1>
-                <p className={styles.subtitle}>
-                    36 states. 1.2 million artisans. One destination - hover any state to discover its crafts, or search below.
-                </p>
-            </motion.div>
+  const selectState = (state: IndiaStateData) => {
+    setSelectedState(state)
+    setHoveredState(null)
+    setAnchorFromPointer()
+  }
 
-            {!geoData ? (
-                <div className={styles.loadingContainer}>
-                    <motion.div
-                        className={styles.loadingSpinner}
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" as const }}
-                    >
-                        <Globe size={40} />
-                    </motion.div>
-                    <motion.p
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                    >
-                        Loading Interactive Map...
-                    </motion.p>
-                    <motion.div
-                        className={styles.loadingProgress}
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 2, ease: "easeInOut" as const }}
-                    />
-                </div>
-            ) : (
-            <motion.div
-                className={styles.mapLayout}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-            >
-                <div className={styles.mapColumn}>
-                    <div className={styles.mapCard}>
-                        <div className={styles.mapOverlay} />
-                        <div className={styles.mapGlow} />
-                        
-                        <ComposableMap
-                            projection="geoMercator"
-                            projectionConfig={{
-                                scale: 1100,
-                                center: [78.9, 22.5]
-                            }}
-                            className={styles.composableMap}
-                            viewBox="0 0 800 700"
-                        >
-                            <Geographies geography={geoData}>
-                                {({ geographies }: { geographies: any[] }) =>
-                                    geographies.map((geo: any) => {
-                                        const stName = geo.properties.st_nm;
-                                        const isHovered = hoveredState === stName;
-                                        const isFeatured = featuredStates.includes(stName);
+  const clearHoveredSoon = () => {
+    if (selectedState) return
+    if (hoverClearRef.current) window.clearTimeout(hoverClearRef.current)
+    hoverClearRef.current = window.setTimeout(() => setHoveredState(null), 180)
+  }
 
-                                        return (
-                                            <Geography
-                                                key={geo.rsmKey}
-                                                geography={geo}
-                                                onMouseEnter={() => setHoveredState(stName)}
-                                                onMouseLeave={() => setHoveredState(null)}
-                                                onClick={() => handleStateClick(stName)}
-                                                className={styles.geography}
-                                                data-tooltip-id="my-tooltip"
-                                                data-tooltip-content={stName}
-                                                style={{
-                                                    default: {
-                                                        fill: isFeatured ? "#FDEDB0" : "#EDE5D4",
-                                                        outline: "none",
-                                                        stroke: "rgba(114, 92, 0, 0.25)",
-                                                        strokeWidth: 0.7,
-                                                        transition: "all 0.25s ease"
-                                                    },
-                                                    hover: {
-                                                        fill: "#fcd020",
-                                                        outline: "none",
-                                                        stroke: "#1a1c1c",
-                                                        strokeWidth: 1.5,
-                                                        filter: "drop-shadow(0 4px 14px rgba(252, 208, 32, 0.45))",
-                                                        cursor: "pointer",
-                                                    },
-                                                    pressed: {
-                                                        fill: "#edc204",
-                                                        outline: "none",
-                                                        stroke: "#1a1c1c",
-                                                        strokeWidth: 1.5,
-                                                    }
-                                                }}
-                                            />
-                                        );
-                                    })
-                                }
-                            </Geographies>
-                        </ComposableMap>
-                        
-                        <Tooltip
-                            id="my-tooltip"
-                            style={{
-                                backgroundColor: "rgba(26, 28, 28, 0.92)",
-                                color: "#fff",
-                                padding: "8px 14px",
-                                borderRadius: "10px",
-                                fontSize: "13px",
-                                fontWeight: 700,
-                                letterSpacing: "0.01em",
-                                border: "none",
-                                boxShadow: "0 8px 24px rgba(26, 28, 28, 0.2)"
-                            }}
-                        />
+  const visibleState = activeState
+  const visibleProducts = visibleState ? productsByState[visibleState.id] || [] : []
+  const productLoading = !!visibleState && loadingState === visibleState.id
 
-                        <motion.div 
-                            className={styles.legend}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.5 }}
-                        >
-                                            <div className={styles.legendItem}>
-                                <div className={styles.legendDot} style={{ background: "#fcd020", border: "1px solid rgba(114,92,0,0.2)" }} />
-                                <span>Top Craft States</span>
-                            </div>
-                            <div className={styles.legendItem}>
-                                <div className={styles.legendDot} style={{ background: "#EDE5D4", border: "1px solid rgba(114,92,0,0.2)" }} />
-                                <span>All States & UTs</span>
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
+  useEffect(() => {
+    if (!activeState || !popoverAnchor) return
+    const place = () => {
+      const bounds = previewRef.current?.getBoundingClientRect()
+      const width = bounds?.width || 380
+      const height = bounds?.height || 480
+      const gap = 14
+      let x = popoverAnchor.x + gap
+      if (x + width > window.innerWidth - 12) x = popoverAnchor.x - width - gap
+      x = Math.max(12, Math.min(x, window.innerWidth - width - 12))
+      const y = Math.max(12, Math.min(popoverAnchor.y - height * 0.45, window.innerHeight - height - 12))
+      setPopoverPosition({ x, y })
+    }
+    place()
+    window.addEventListener("resize", place)
+    return () => window.removeEventListener("resize", place)
+  }, [activeState, popoverAnchor, visibleProducts.length])
 
-                <div className={styles.infoColumn}>
-                    <motion.div 
-                        className={styles.searchContainer}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4 }}
-                    >
-                        <div className={`${styles.searchWrapper} ${isSearchFocused ? styles.searchFocused : ''}`}>
-                            <Search className={styles.searchIcon} />
-                            <input
-                                type="text"
-                                placeholder="Search states..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                onFocus={() => setIsSearchFocused(true)}
-                                onBlur={() => setIsSearchFocused(false)}
-                                className={styles.searchInput}
-                            />
-                            {searchQuery && (
-                                <button 
-                                    onClick={() => setSearchQuery("")}
-                                    className={styles.searchClear}
-                                >
-                                    <X size={16} />
-                                </button>
-                            )}
-                        </div>
-                        
-                        <AnimatePresence>
-                            {searchQuery && filteredStates.length > 0 && (
-                                <motion.div 
-                                    className={styles.searchResults}
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -10 }}
-                                >
-                                    {filteredStates.slice(0, 6).map((state) => (
-                                        <button
-                                            key={state}
-                                            className={styles.searchResultItem}
-                                            onClick={() => {
-                                                setSearchQuery(state);
-                                                handleStateClick(state);
-                                            }}
-                                        >
-                                            <MapPin size={14} />
-                                            <span>{state}</span>
-                                        </button>
-                                    ))}
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </motion.div>
+  const resetMap = () => {
+    setHoveredState(null)
+    setSelectedState(null)
+    setSearchQuery("")
+    setPopoverAnchor(null)
+    setPopoverPosition(null)
+    setSearchOpen(false)
+  }
 
-                    <motion.div 
-                        className={styles.featuredSection}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.5 }}
-                    >
-                        <h3 className={styles.sectionTitle}>
-                            <Star className={styles.sectionIcon} />
-                            Featured Regions
-                        </h3>
-                        <div className={styles.featuredGrid}>
-                            {featuredStates.slice(0, 3).map((state, i) => (
-                                <motion.button
-                                    key={state}
-                                    className={styles.featuredCard}
-                                    onClick={() => {
-                                        setSelectedState(state);
-                                        handleStateClick(state);
-                                    }}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.6 + i * 0.1 }}
-                                    whileHover={{ scale: 1.02, y: -2 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                    <div className={styles.featuredBadge}>
-                                        <Star size={12} />
-                                    </div>
-                                    <span className={styles.featuredName}>{state}</span>
-                                    {getStateData(state).trend && (
-                                        <span className={styles.featuredTrend}>
-                                            <TrendingUp size={12} />
-                                            {getStateData(state).trend}
-                                        </span>
-                                    )}
-                                </motion.button>
-                            ))}
-                        </div>
-                    </motion.div>
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>Regional craft, one place at a time</p>
+        <h1>Shop India by state</h1>
+        <p className={styles.subtitle}>Explore the makers and traditions behind products from across India.</p>
+      </header>
 
-                    <motion.div 
-                        className={styles.selectWrapper}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 }}
-                    >
-                        <label className={styles.selectLabel}>
-                            <MapPin size={14} />
-                            Select State Manually
-                        </label>
-                        <div className={styles.selectContainer}>
-                            <select
-                                className={styles.stateSelect}
-                                value={selectedState}
-                                onChange={handleManualSelect}
-                            >
-                                <option value="">-- Choose State --</option>
-                                {allStates.map(st => (
-                                    <option key={st} value={st}>{st}</option>
-                                ))}
-                            </select>
-                            <div className={styles.selectArrow}>
-                                <ChevronRight size={18} style={{ transform: 'rotate(90deg)' }} />
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.div 
-                        className={styles.infoCard}
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.7 }}
-                    >
-                        <AnimatePresence mode="wait">
-                            {currentStateData ? (
-                                <motion.div
-                                    key={hoveredState}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    exit={{ opacity: 0, x: -20 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    <div className={styles.infoHeader}>
-                                        <div className={styles.infoStateInfo}>
-                                            <motion.h3 
-                                                className={styles.infoStateName}
-                                                initial={{ opacity: 0 }}
-                                                animate={{ opacity: 1 }}
-                                                key={hoveredState}
-                                            >
-                                                {hoveredState}
-                                            </motion.h3>
-                                        </div>
-                                        {currentStateData.featured && (
-                                            <div className={styles.featuredBadgeLarge}>
-                                                <Star size={14} />
-                                                Featured
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <motion.p 
-                                        className={styles.infoDescription}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        transition={{ delay: 0.1 }}
-                                    >
-                                        {currentStateData.description}
-                                    </motion.p>
-
-                                    <div className={styles.statsGrid}>
-                                        <motion.div 
-                                            className={styles.statItem}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.15 }}
-                                        >
-                                            <div className={styles.statIconWrapper}>
-                                                <Users size={20} />
-                                            </div>
-                                            <div className={styles.statContent}>
-                                                <span className={styles.statValue}>
-                                                    {currentStateData.artisans}
-                                                </span>
-                                                <span className={styles.statLabel}>Active Artisans</span>
-                                            </div>
-                                        </motion.div>
-
-                                        <motion.div 
-                                            className={styles.statItem}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.2 }}
-                                        >
-                                            <div className={styles.statIconWrapper}>
-                                                <Package size={20} />
-                                            </div>
-                                            <div className={styles.statContent}>
-                                                <span className={styles.statValue}>
-                                                    {currentStateData.products}
-                                                </span>
-                                                <span className={styles.statLabel}>Products</span>
-                                            </div>
-                                        </motion.div>
-                                    </div>
-
-                                    <div className={styles.craftsSection}>
-                                        <h4 className={styles.craftsTitle}>Specialties</h4>
-                                        <div className={styles.craftsList}>
-                                            {currentStateData.crafts.map((craft, i) => (
-                                                <motion.span 
-                                                    key={craft} 
-                                                    className={styles.craftTag}
-                                                    initial={{ opacity: 0, scale: 0.8 }}
-                                                    animate={{ opacity: 1, scale: 1 }}
-                                                    transition={{ delay: 0.3 + i * 0.05 }}
-                                                >
-                                                    {craft}
-                                                </motion.span>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    <motion.button
-                                        className={styles.exploreBtn}
-                                        onClick={() => handleStateClick(hoveredState!)}
-                                        whileHover={{ scale: 1.02 }}
-                                        whileTap={{ scale: 0.98 }}
-                                    >
-                                        <span>Explore {hoveredState}</span>
-                                        <motion.span
-                                            animate={{ x: [0, 5, 0] }}
-                                            transition={{ duration: 1.5, repeat: Infinity }}
-                                        >
-                                            <ArrowRight size={18} />
-                                        </motion.span>
-                                    </motion.button>
-                                </motion.div>
-                            ) : (
-                                <motion.div
-                                    key="empty"
-                                    className={styles.emptyState}
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                >
-                                    <Globe className={styles.emptyIcon} />
-                                    <p>Hover over a state on the map or search to explore</p>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </motion.div>
-                </div>
-            </motion.div>
+      <section className={styles.explorer} aria-label="Explore India by state">
+        <div className={styles.toolbar}>
+          <div className={styles.searchWrap}>
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              role="combobox"
+              aria-label="Search states or crafts"
+              aria-expanded={searchOpen && suggestions.length > 0}
+              aria-controls="state-search-results"
+              placeholder="Type a state or craft name…"
+              value={searchQuery}
+              onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true); setSelectedState(null); setHoveredState(null) }}
+              onFocus={() => setSearchOpen(true)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && suggestions[0]) previewState(suggestions[0])
+                if (event.key === "Escape") setSearchOpen(false)
+              }}
+            />
+            {searchQuery && <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(""); setSearchOpen(false); setSelectedState(null) }}><X size={16} /></button>}
+            {searchOpen && searchQuery && (
+              <div className={styles.searchResults} id="state-search-results" role="listbox">
+                {suggestions.length ? suggestions.map((state) => (
+                  <button key={state.id} type="button" role="option" aria-selected={activeState?.id === state.id} onClick={() => previewState(state)}>
+                    <MapPin size={15} aria-hidden="true" /><span>{state.name}</span><small>{state.crafts[0]}</small>
+                  </button>
+                )) : <p>No states or crafts match that search.</p>}
+              </div>
             )}
-
-            <motion.div
-                className={styles.statsBar}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-            >
-                <div className={styles.statsBarItem}>
-                    <span className={styles.statsBarValue}>36</span>
-                    <span className={styles.statsBarLabel}>States & UTs</span>
-                </div>
-                <div className={styles.statsBarDivider} />
-                <div className={styles.statsBarItem}>
-                    <span className={styles.statsBarValue}>1.2M+</span>
-                    <span className={styles.statsBarLabel}>Active Artisans</span>
-                </div>
-                <div className={styles.statsBarDivider} />
-                <div className={styles.statsBarItem}>
-                    <span className={styles.statsBarValue}>500K+</span>
-                    <span className={styles.statsBarLabel}>Products</span>
-                </div>
-                <div className={styles.statsBarDivider} />
-                <div className={styles.statsBarItem}>
-                    <span className={styles.statsBarValue}>15%</span>
-                    <span className={styles.statsBarLabel}>Max Bonus</span>
-                </div>
-            </motion.div>
+          </div>
+          <button type="button" className={styles.resetButton} onClick={resetMap}>All India</button>
         </div>
-    );
+
+        <div className={styles.mobileStateStrip} aria-label="Choose a state">
+          {INDIA_STATE_DATA.map((state) => (
+            <button type="button" key={state.id} aria-pressed={selectedState?.id === state.id} onClick={() => selectState(state)}>
+              {state.name}
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.mapLayout}>
+          <div className={styles.mapColumn}>
+            <div className={styles.mapHeading}>
+              <div><h2>Explore the map</h2><p>Hover to preview, select a state to browse its collection.</p></div>
+              <span className={styles.coverage}><MapPin size={14} /> 28 states · 8 union territories</span>
+            </div>
+            <div ref={mapCardRef} className={styles.mapCard} onMouseLeave={clearHoveredSoon} onPointerMove={(event) => { pointerAnchorRef.current = { x: event.clientX, y: event.clientY } }}>
+              {geoData ? (
+                <div className={styles.mapCanvas}>
+                <ComposableMap
+                  width={900}
+                  height={760}
+                  projection="geoMercator"
+                  projectionConfig={{ scale: 850, center: [82.3, 22.3] }}
+                  className={styles.mapSvg}
+                  viewBox="0 0 900 760"
+                  aria-label="Interactive map of India"
+                >
+                  <Geographies geography={geoData}>
+                    {({ geographies }: { geographies: MapGeography[] }) => geographies.map((geography) => {
+                      const state = INDIA_STATE_BY_NAME.get(String(geography.properties?.st_nm || "").toLocaleLowerCase())
+                      if (!state) return null
+                      const inventory = getStateStats(state)
+                      const hasLiveProducts = (productCountsByState[state.id] ?? inventory?.productCount ?? 0) + CATALOG_PRODUCTS.filter((product) => state.filterCodes.includes(product.state_code || "")).length > 0
+                      const isActive = visibleState?.id === state.id
+                      return (
+                        <Geography
+                          key={geography.rsmKey}
+                          geography={geography}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`${state.name}${inventory?.productCount ? `, ${inventory.productCount} listed products` : ""}`}
+                          aria-pressed={selectedState?.id === state.id}
+                          onMouseEnter={() => {
+                            if (hoverClearRef.current) window.clearTimeout(hoverClearRef.current)
+                            setHoveredState(state)
+                            setAnchorFromPointer()
+                          }}
+                          onFocus={() => { setHoveredState(state); setAnchorFromPointer() }}
+                          onBlur={() => { if (!selectedState) clearHoveredSoon() }}
+                          onClick={() => selectState(state)}
+                          onKeyDown={(event: KeyboardEvent<SVGPathElement>) => {
+                            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectState(state) }
+                          }}
+                          className={styles.statePath}
+                          style={{
+                            default: { fill: isActive ? "#EAB308" : hasLiveProducts ? "#FEF3C7" : "#FFFBEB", stroke: "#D6C69A", strokeWidth: 0.75, outline: "none", transition: "fill 150ms ease, stroke 150ms ease" },
+                            hover: { fill: "#FACC15", stroke: "#A16207", strokeWidth: 1.5, outline: "none", cursor: "pointer", filter: "drop-shadow(0 2px 3px rgba(120, 86, 0, 0.18))" },
+                            pressed: { fill: "#EAB308", stroke: "#854D0E", strokeWidth: 1.5, outline: "none" },
+                          }}
+                        />
+                      )
+                    })}
+                  </Geographies>
+                </ComposableMap>
+                </div>
+              ) : (
+                <div className={styles.mapLoading} aria-live="polite">Loading India map…</div>
+              )}
+              <div className={styles.mapLegend}>
+                <span><i className={styles.inventoryDot} /> Products listed</span>
+                <span><i className={styles.neutralDot} /> Browse all regions</span>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </section>
+
+      {visibleState && <div
+        ref={previewRef}
+        className={styles.floatingPreview}
+        style={{ left: `${popoverPosition?.x ?? 12}px`, top: `${popoverPosition?.y ?? 12}px` }}
+        onMouseEnter={() => { if (hoverClearRef.current) window.clearTimeout(hoverClearRef.current) }}
+        onMouseLeave={() => { if (!selectedState) setHoveredState(null) }}
+      >
+        <StatePreview state={visibleState} stats={previewStats(visibleState)} products={visibleProducts} loadingProducts={productLoading} close={() => { setSelectedState(null); setHoveredState(null) }} />
+      </div>}
+    </main>
+  )
 }

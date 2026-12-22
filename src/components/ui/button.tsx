@@ -6,23 +6,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border text-sm font-medium leading-none transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:brightness-95",
   {
     variants: {
       variant: {
-        default: "bg-primary-container text-on-primary-fixed hover:brightness-95",
-        secondary: "bg-surface-container text-on-surface hover:bg-surface-container-high",
-        outline: "border border-outline-variant text-on-surface hover:bg-surface-container-low",
-        ghost: "text-on-surface hover:bg-surface-container-low",
-        link: "text-primary underline-offset-4 hover:underline",
-        destructive: "bg-error text-on-error hover:brightness-95",
+        default: "border-[#EAB308] bg-[#FACC15] text-[#111827] hover:border-[#CA8A04] hover:bg-[#CA8A04]",
+        secondary: "border-[#111827] bg-[#111827] text-white hover:bg-[#374151]",
+        outline: "border-[#E5E7EB] bg-white text-[#111827] shadow-sm hover:bg-[#FBF9F5]",
+        ghost: "border-transparent text-[#4B5563] hover:bg-[#FBF9F5]",
+        link: "border-transparent h-auto p-0 text-primary underline-offset-2 hover:underline",
+        destructive: "border-transparent bg-error text-on-error hover:brightness-95",
       },
       size: {
-        default: "h-11 px-6 py-2",
-        sm: "h-9 px-4 text-xs",
-        lg: "h-14 px-10 text-base",
-        xl: "h-16 px-12 text-lg",
-        icon: "h-10 w-10",
+        default: "h-9 px-4",
+        sm: "h-9 px-3 text-xs",
+        lg: "h-11 px-6",
+        xl: "h-12 px-8 text-base",
+        icon: "h-10 w-10 shrink-0",
       },
     },
     defaultVariants: {

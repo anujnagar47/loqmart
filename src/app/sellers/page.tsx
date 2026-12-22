@@ -1,14 +1,16 @@
 import Link from "next/link"
+import Image from "next/image"
 import type { Metadata } from "next"
-import { MapPin, Award, Store } from "lucide-react"
+import { Package } from "lucide-react"
+import { LoqIcon } from "@/components/loq-icon"
 import { createServiceClient } from "@/lib/supabase/admin"
+import jbsCatalog from "../../../public/jbs-catalog-import.json"
 
 export const metadata: Metadata = {
   title: "All Sellers | LoqMart",
-  description: "Browse verified artisans, MSMEs and manufacturers selling handmade and machine-made products on LoqMart.",
+  description: "Browse artisans, small businesses and manufacturers selling on LoqMart.",
 }
 
-// Re-fetch periodically so newly approved sellers show up without a full redeploy.
 export const revalidate = 300
 
 const STATE_NAMES: Record<string, string> = {
@@ -22,8 +24,31 @@ interface SellerRow {
   business_name: string
   owner_name: string | null
   state_code: string | null
+  city: string | null
+  address: string | null
+  logo_url: string | null
+  banner_url: string | null
   swadeshi_rank: number
+  swadeshi_score: number
   total_products: number
+  total_orders: number
+  catalogListing?: boolean
+}
+
+const jbsDirectoryListing: SellerRow = {
+  id: jbsCatalog.seller.id,
+  business_name: jbsCatalog.seller.business_name,
+  owner_name: jbsCatalog.seller.owner_name,
+  state_code: jbsCatalog.seller.state_code,
+  city: jbsCatalog.seller.city,
+  address: jbsCatalog.seller.address,
+  logo_url: null,
+  banner_url: null,
+  swadeshi_rank: 0,
+  swadeshi_score: 0,
+  total_products: jbsCatalog.products.length,
+  total_orders: 0,
+  catalogListing: true,
 }
 
 async function fetchSellers(): Promise<SellerRow[]> {
@@ -31,15 +56,16 @@ async function fetchSellers(): Promise<SellerRow[]> {
     const supabase = createServiceClient()
     const { data, error } = await supabase
       .from("sellers")
-      .select("id, business_name, owner_name, state_code, swadeshi_rank, total_products")
+      .select("id, business_name, owner_name, state_code, city, address, logo_url, banner_url, swadeshi_rank, swadeshi_score, total_products, total_orders")
       .eq("approval_status", "approved")
-      .order("swadeshi_rank", { ascending: false })
+      .order("swadeshi_score", { ascending: false })
+      .order("total_orders", { ascending: false })
       .limit(60)
-    if (error) { console.error("Sellers fetch error:", error); return [] }
-    return data || []
+    if (error) { console.error("Sellers fetch error:", error); return [jbsDirectoryListing] }
+    return [...(data || []).map((row) => ({ ...row, catalogListing: false } as SellerRow)), jbsDirectoryListing]
   } catch (err) {
     console.error("Sellers fetch failed:", err)
-    return []
+    return [jbsDirectoryListing]
   }
 }
 
@@ -47,52 +73,52 @@ export default async function SellersPage() {
   const sellers = await fetchSellers()
 
   return (
-    <div className="min-h-screen bg-[#f8f5f0]">
-      <div className="bg-white border-b border-[#1a1c1c]/8 py-12 px-6 text-center">
-        <span className="text-xs font-black uppercase tracking-[0.3em] text-[#1a1c1c]/40 block mb-3">Verified Partners</span>
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[#1a1c1c] mb-3">All Sellers</h1>
-        <p className="text-[#1a1c1c]/50 max-w-xl mx-auto">
-          GST-verified artisans, MSMEs and manufacturers, ranked by Swadeshi Rank.
-        </p>
-      </div>
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-[#e8e4da] bg-white px-4 py-8 sm:px-6 md:py-10">
+        <div className="mx-auto max-w-7xl">
+          <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#111827]">Meet the sellers</span>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] md:text-3xl">Shops from across India</h1>
+          <p className="mt-1 max-w-xl text-sm leading-5 text-[#4B5563]">Explore seller profiles and catalog listings. Each listing shows its current verification status.</p>
+        </div>
+      </header>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-12">
+      <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 md:py-10">
         {sellers.length === 0 ? (
-          <div className="text-center py-24">
-            <Store className="w-10 h-10 text-[#1a1c1c]/15 mx-auto mb-3" />
-            <p className="text-[#1a1c1c]/40 font-medium">Seller profiles loading soon.</p>
+          <div className="flex flex-col items-start gap-3 border-y border-[#e8e4da] py-6 text-sm text-[#4B5563] sm:flex-row sm:items-center">
+            <LoqIcon name="seller-studio" className="h-7 w-7" />
+            <p>Seller profiles are temporarily unavailable.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-            {sellers.map((seller) => {
-              const initials = (seller.business_name || "?").split(" ").map((w) => w[0]).join("").substring(0, 2).toUpperCase()
-              const stateName = STATE_NAMES[seller.state_code || ""] || seller.state_code || "India"
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {sellers.map((seller, index) => {
+              const initials = seller.business_name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()
+              const stateName = (seller.state_code && STATE_NAMES[seller.state_code]) || seller.state_code
+              const location = [seller.address, seller.city, stateName].filter(Boolean).join(", ")
               return (
-                <Link key={seller.id} href={`/seller/${seller.id}`}
-                  className="group block bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-shadow duration-300"
-                  style={{ border: "1px solid rgba(26,28,28,0.07)" }}>
-                  <div className="relative h-24 bg-gradient-to-br from-[#fcd020] to-[#e6b800]">
-                    <div className="absolute -bottom-7 left-5">
-                      <div className="w-14 h-14 rounded-full border-4 border-white bg-[#1a1c1c] flex items-center justify-center shadow-lg">
-                        <span className="text-[#fcd020] font-black text-base">{initials}</span>
-                      </div>
-                    </div>
+                <Link
+                  key={seller.id}
+                  href={seller.catalogListing ? "/catalog?seller=Jaipur%20Billiards" : `/seller/${seller.id}`}
+                  className="group flex min-h-[290px] flex-col border border-[#E5E7EB] bg-white transition-colors hover:border-[#EAB308] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EAB308]"
+                >
+                  <div className="relative h-32 shrink-0 overflow-hidden border-b border-[#e8e4da] bg-white">
+                    {seller.banner_url ? (
+                      <Image src={seller.banner_url} alt="" fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover" />
+                    ) : seller.logo_url ? (
+                      <Image src={seller.logo_url} alt="" fill sizes="(max-width: 640px) 100vw, 25vw" className="object-contain p-5" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-3xl font-semibold text-[#111827]" aria-hidden="true">{initials}</div>
+                    )}
+                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 border border-[#E5E7EB] bg-white px-2 py-1 text-[10px] font-semibold text-[#4B5563]">
+                      <LoqIcon name={seller.catalogListing ? "artisan-seal" : "gi-seal"} className="h-4 w-4" />{seller.catalogListing ? "Catalog seller · verification pending" : `Top seller ${index + 1}`}
+                    </span>
                   </div>
-                  <div className="pt-10 pb-5 px-5">
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <h2 className="font-extrabold text-[#1a1c1c] text-sm group-hover:text-[#725c00] transition-colors leading-tight">
-                        {seller.business_name}
-                      </h2>
-                      {seller.swadeshi_rank > 0 && (
-                        <div className="flex items-center gap-1 bg-[#fcd020]/30 px-2 py-1 rounded-full shrink-0">
-                          <Award className="w-3 h-3 text-[#725c00]" />
-                          <span className="text-[10px] font-black text-[#725c00]">{seller.swadeshi_rank}</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-3 text-xs text-[#1a1c1c]/40 mt-2">
-                      <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{stateName}</span>
-                      <span>{seller.total_products || 0} products</span>
+                  <div className="flex flex-1 flex-col p-4">
+                    <h2 className="line-clamp-2 text-sm font-bold leading-5 text-[#111827] group-hover:text-[#111827]">{seller.business_name}</h2>
+                    {seller.owner_name && <p className="mt-1 truncate text-xs text-[#4B5563]">{seller.owner_name}</p>}
+                    {location && <p className="mt-3 line-clamp-2 flex items-start gap-1.5 text-xs leading-4 text-[#4B5563]"><LoqIcon name={stateName === "Bihar" ? "madhubani-lotus" : stateName === "Uttar Pradesh" ? "wood-carving" : "origin-pin"} className="mt-0.5 h-4 w-4 shrink-0" />{location}</p>}
+                    <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#e8e4da] pt-3 text-xs text-[#4B5563]">
+                      <span className="inline-flex items-center gap-1"><Package className="h-3.5 w-3.5" />{seller.total_products ?? 0} products</span>
+                      <span className="inline-flex items-center gap-1"><LoqIcon name="buyer-basket" className="h-4 w-4" />{seller.total_orders ?? 0} orders</span>
                     </div>
                   </div>
                 </Link>
@@ -100,7 +126,7 @@ export default async function SellersPage() {
             })}
           </div>
         )}
-      </div>
+      </main>
     </div>
   )
 }

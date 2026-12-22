@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" fill="none">
+  <title>Miniature painting of a garden pavilion</title>
+  <path d="M81 25h197v213H81z" fill="#8B3B2A"/>
+  <path d="M90 34h179v195H90z" fill="#E9D9B5"/>
+  <path d="M99 43h161v177H99z" fill="#D5E0C6"/>
+  <path d="M99 43h161v31H99z" fill="#173F3D"/>
+  <path d="M108 60c18-9 30-8 48 0s30 9 48 0 34-9 48 0" stroke="#D9AD54" stroke-width="2"/>
+  <path d="M115 196V121l64-43 66 43v75H115Z" fill="#D0A94E"/>
+  <path d="M123 195v-69l56-37 58 37v69" fill="#F1E6CA" stroke="#71372D" stroke-width="3"/>
+  <path d="M115 126h138m-124 11h110M130 196v-61m24 61v-61m25 61v-61m25 61v-61m24 61v-61" stroke="#8B3B2A" stroke-width="3"/>
+  <path d="M179 195v-34c0-12 18-12 18 0v34" fill="#3B6551"/>
+  <path d="M110 204c18-12 29-8 45 0s30 8 46 0 30-8 48 0" stroke="#52714C" stroke-width="4"/>
+  <path d="M102 52h8m-8 8h8m-8 8h8m150-16h8m-8 8h8m-8 8h8M102 216h8m-8 7h8m150-7h8m-8 7h8" stroke="#E6C968" stroke-width="2"/>
+  <path d="M74 32v199m211-199v199" stroke="#725C00" stroke-width="2"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260" fill="none">
+  <title>Hand-cast brass temple bell</title>
+  <path d="M165 38c0-13 30-13 30 0v20h-30V38Z" fill="#8C6723"/>
+  <path d="M140 62c-3 28-9 47-23 67-12 16-24 31-24 58h198c0-27-12-42-24-58-14-20-20-39-23-67h-104Z" fill="#B88932"/>
+  <path d="M140 62c-3 28-9 47-23 67-12 16-24 31-24 58h198c0-27-12-42-24-58-14-20-20-39-23-67" stroke="#684A1D" stroke-width="3"/>
+  <path d="M118 176c42 12 82 13 172 0M128 142c40 10 75 11 152 0M145 91c30 8 65 8 110 0" stroke="#EAD08A" stroke-width="4"/>
+  <path d="M155 67c-3 24-11 42-25 62m75-62c1 29 3 45 0 83m52-83c3 24 11 42 25 62" stroke="#72551F" stroke-width="2"/>
+  <path d="M176 103c8-9 18-9 26 0s18 9 26 0m-65 20c11-10 21-10 32 0s21 10 32 0" stroke="#F3E0A5" stroke-width="2"/>
+  <path d="M171 187v30c0 18 18 18 18 0v-30" fill="#684A1D"/>
+  <path d="M82 191h196m-182 12h168" stroke="#725C00" stroke-width="2"/>
+  <path d="M161 54h38" stroke="#F1D98F" stroke-width="3"/>
+</svg>
