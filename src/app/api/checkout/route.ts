@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       const variant = item.variant_id ? variants?.find(row => row.id === item.variant_id && row.product_id === item.product_id) : null
       if (item.variant_id && !variant) return NextResponse.json({ error: `Selected option is unavailable for ${product.name}.` }, { status: 400 })
       const price = variant?.price ?? product.price
-      if (!Number.isFinite(price) || price < 0) return NextResponse.json({ error: `Price is invalid for ${product.name}.` }, { status: 409 })
+      if (price == null || !Number.isFinite(price) || price < 0) return NextResponse.json({ error: `Price is invalid for ${product.name}.` }, { status: 409 })
       // This is an early user-friendly check only. The SQL RPC below is the sole stock decrement and repeats the check atomically.
       if ((variant ? variant.stock : product.stock) < item.quantity) return NextResponse.json({ error: `Insufficient stock for ${product.name}${variant ? ` (${variant.name})` : ""}.` }, { status: 409 })
       const group = grouped.get(product.seller_id) || { seller_id: String(product.seller_id), items: [] as Array<Record<string, unknown>>, subtotal: 0 }

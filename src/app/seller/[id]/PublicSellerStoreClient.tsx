@@ -5,7 +5,7 @@ import { useParams } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Store, MapPin, ShieldCheck, Star, Package, ArrowRight, MessageSquare, Loader2, type LucideIcon } from "lucide-react"
+import { Store, MapPin, Star, Package, ArrowRight, MessageSquare, Loader2, type LucideIcon } from "lucide-react"
 import { ProductCard } from "@/components/product-card"
 import type { Seller, Product } from "@/types/database"
 import { ChatWindow } from "@/components/chat-window"
@@ -13,12 +13,28 @@ import { createClient } from "@/lib/supabase/client"
 import { LoqIcon } from "@/components/loq-icon"
 import { trackMarketplaceEvent } from "@/lib/analyticsTracker"
 
+type StoreImageItem = string | { image: string; caption?: string }
+type SellerStoreProfile = {
+  brand: string | null
+  established: number | null
+  location: string | null
+  tagline: string | null
+  story: string[]
+  recognition: string[]
+  policies: string[]
+  owners: { name: string; role: string; image: string }[]
+  awards_images: string[]
+  workshop_images: string[]
+  club_images: StoreImageItem[]
+}
+
 export function PublicSellerStoreClient() {
   const params   = useParams()
   const sellerId = params.id as string
 
   const [seller,        setSeller]        = useState<Seller | null>(null)
   const [products,      setProducts]      = useState<Product[]>([])
+  const [storeProfile,  setStoreProfile]  = useState<SellerStoreProfile | null>(null)
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   const [loading,       setLoading]       = useState(true)
 
@@ -26,15 +42,17 @@ export function PublicSellerStoreClient() {
     async function load() {
       const supabase = createClient()
 
-      const [{ data: sellerRow }, { data: prods }, { data: { session } }] = await Promise.all([
+      const [{ data: sellerRow }, { data: prods }, { data: profile }, { data: { session } }] = await Promise.all([
         supabase.from("sellers").select("*").eq("id", sellerId).single(),
-        supabase.from("products").select("*").eq("seller_id", sellerId).eq("approval_status", "approved").order("created_at", { ascending: false }).limit(12),
+        supabase.from("products").select("id, seller_id, category_id, name, slug, description, price, mrp, stock, unit, images, mode, approval_status, state_code, tags, specifications, rating, review_count, sold_count, is_featured, created_at, updated_at").eq("seller_id", sellerId).eq("approval_status", "approved").order("created_at", { ascending: false }).limit(12),
+        supabase.from("seller_store_profiles").select("brand, established, location, tagline, story, recognition, policies, owners, awards_images, workshop_images, club_images").eq("seller_id", sellerId).maybeSingle(),
         supabase.auth.getSession(),
       ])
 
       setSeller(sellerRow)
       if (sellerRow) trackMarketplaceEvent("seller_view", { sellerId })
       setProducts(prods || [])
+      setStoreProfile(profile as SellerStoreProfile | null)
       if (session?.user) setCurrentUserId(session.user.id)
       setLoading(false)
     }
@@ -180,6 +198,40 @@ export function PublicSellerStoreClient() {
 
           {/* Products grid */}
           <div className="lg:col-span-3">
+            {storeProfile && (
+              <section className="mb-8 space-y-6" aria-label={`${seller.business_name} store details`}>
+                {(storeProfile.tagline || storeProfile.story?.length) && (
+                  <div className="bg-white p-6 sm:p-8" style={{ border: "1px solid rgba(17,24,39,0.07)" }}>
+                    {storeProfile.brand && <p className="mb-2 text-[11px] font-black uppercase tracking-widest text-[#725c00]">{storeProfile.brand}</p>}
+                    {storeProfile.tagline && <h2 className="mb-4 text-xl font-extrabold text-[#111827]">{storeProfile.tagline}</h2>}
+                    {storeProfile.story?.map((paragraph, index) => <p key={index} className="mb-3 text-sm leading-7 text-[#4d4632]">{paragraph}</p>)}
+                    {storeProfile.established && <p className="mt-4 text-xs font-semibold text-[#4d4632]">Established {storeProfile.established}{storeProfile.location ? ` · ${storeProfile.location}` : ""}</p>}
+                  </div>
+                )}
+
+                {!!storeProfile.owners?.length && (
+                  <div className="bg-white p-6 sm:p-8" style={{ border: "1px solid rgba(17,24,39,0.07)" }}>
+                    <h2 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[#111827]">People behind the craft</h2>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {storeProfile.owners.map((owner) => <div key={`${owner.name}-${owner.role}`} className="flex items-center gap-4">
+                        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-[#f3f3f3]">{owner.image && <Image src={owner.image} alt={owner.name} fill sizes="64px" className="object-cover" />}</div>
+                        <div><p className="font-bold text-[#111827]">{owner.name}</p><p className="text-sm text-[#4d4632]">{owner.role}</p></div>
+                      </div>)}
+                    </div>
+                  </div>
+                )}
+
+                {(storeProfile.recognition?.length || storeProfile.policies?.length) ? <div className="grid gap-6 md:grid-cols-2">
+                  {!!storeProfile.recognition?.length && <div className="bg-white p-6" style={{ border: "1px solid rgba(17,24,39,0.07)" }}><h2 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-[#111827]">Recognition</h2><ul className="space-y-2 text-sm leading-6 text-[#4d4632]">{storeProfile.recognition.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
+                  {!!storeProfile.policies?.length && <div className="bg-white p-6" style={{ border: "1px solid rgba(17,24,39,0.07)" }}><h2 className="mb-3 text-[13px] font-bold uppercase tracking-wider text-[#111827]">Store policies</h2><ul className="space-y-2 text-sm leading-6 text-[#4d4632]">{storeProfile.policies.map((item, index) => <li key={index}>{item}</li>)}</ul></div>}
+                </div> : null}
+
+                {!!storeProfile.awards_images?.length && <ImageGallery title="Awards and recognition" images={storeProfile.awards_images} />}
+                {!!storeProfile.workshop_images?.length && <ImageGallery title="Workshop" images={storeProfile.workshop_images} />}
+                {!!storeProfile.club_images?.length && <ImageGallery title="Club and community" images={storeProfile.club_images} />}
+              </section>
+            )}
+
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-[18px] font-extrabold text-[#111827]">
                 Products ({products.length})
@@ -220,4 +272,22 @@ export function PublicSellerStoreClient() {
       )}
     </div>
   )
+}
+
+function ImageGallery({ title, images }: { title: string; images: StoreImageItem[] }) {
+  return <section className="bg-white p-6 sm:p-8" style={{ border: "1px solid rgba(17,24,39,0.07)" }}>
+    <h2 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[#111827]">{title}</h2>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {images.map((item, index) => {
+        const image = typeof item === "string" ? item : item.image
+        const caption = typeof item === "string" ? "" : item.caption || ""
+        return <figure key={`${image}-${index}`}>
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#f3f3f3]">
+            {image && <Image src={image} alt={caption || `${title} ${index + 1}`} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover" />}
+          </div>
+          {caption && <figcaption className="mt-2 text-xs text-[#4d4632]">{caption}</figcaption>}
+        </figure>
+      })}
+    </div>
+  </section>
 }

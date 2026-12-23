@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/admin"
 
-const CART_SELECT = "*, product:products(*, sellers(id, business_name, swadeshi_rank, state_code)), variant:product_variants(*)"
+const CART_SELECT = "id, user_id, product_id, variant_id, quantity, created_at, updated_at, product:products(id, seller_id, category_id, name, slug, description, price, mrp, stock, unit, images, mode, approval_status, state_code, tags, specifications, rating, review_count, sold_count, is_featured, created_at, updated_at, sellers(id, business_name, swadeshi_rank, state_code)), variant:product_variants(id, product_id, name, sku, price, mrp, stock, image_url, is_default, sort_order, created_at, updated_at)"
 
 async function requireUser() {
   const sessionClient = await createClient()

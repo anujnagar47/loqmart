@@ -27,7 +27,7 @@ export default function WishlistPage() {
       const { data: { session } } = await supabase.auth.getSession()
       if (session?.user) {
         const { data, error: wishlistError } = await supabase.from("wishlists")
-          .select("product:products(*, sellers(business_name))")
+          .select("product:products(id, seller_id, category_id, name, slug, description, price, mrp, stock, unit, images, mode, approval_status, state_code, tags, specifications, rating, review_count, sold_count, is_featured, created_at, updated_at, sellers(business_name))")
           .eq("user_id", session.user.id)
         if (wishlistError) {
           if (!cancelled) setError("We could not load your wishlist. Please retry.")
@@ -41,7 +41,7 @@ export default function WishlistPage() {
           if (Array.isArray(value)) ids = [...new Set(value.filter((id): id is string => typeof id === "string"))]
         } catch { /* Empty guest wishlist when local storage is unavailable. */ }
         if (ids.length) {
-          const { data, error: productsError } = await supabase.from("products").select("*, sellers(business_name)").in("id", ids).eq("approval_status", "approved")
+          const { data, error: productsError } = await supabase.from("products").select("id, seller_id, category_id, name, slug, description, price, mrp, stock, unit, images, mode, approval_status, state_code, tags, specifications, rating, review_count, sold_count, is_featured, created_at, updated_at, sellers(business_name)").in("id", ids).eq("approval_status", "approved")
           if (productsError) {
             if (!cancelled) setError("We could not load your wishlist. Please retry.")
           } else if (!cancelled) {

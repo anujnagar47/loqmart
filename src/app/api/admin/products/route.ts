@@ -20,7 +20,18 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await query
   if (error) { console.error("Admin API error:", error); return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 }) }
-  return NextResponse.json({ products: data || [] })
+  const productIds = (data || []).map(product => product.id)
+  const { data: privateRows, error: privateError } = productIds.length
+    ? await db.from("product_import_private").select("product_id, seller_price_inr, source_status, internal_note").in("product_id", productIds)
+    : { data: [], error: null }
+  if (privateError) {
+    console.error("Admin product metadata query failed:", privateError)
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 })
+  }
+  const privateByProductId = new Map((privateRows || []).map(row => [row.product_id, row]))
+  return NextResponse.json({
+    products: (data || []).map(product => ({ ...product, ...(privateByProductId.get(product.id) || {}) })),
+  })
 }
 
 export async function POST(req: NextRequest) {

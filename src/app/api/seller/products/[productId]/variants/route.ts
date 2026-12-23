@@ -32,7 +32,17 @@ export async function GET(
       .order("name", { ascending: true })
 
     if (error) return NextResponse.json({ error: "Failed to load variants" }, { status: 500 })
-    return NextResponse.json({ variants: variants || [] })
+    const variantIds = (variants || []).map(variant => variant.id)
+    const { data: privatePrices } = variantIds.length
+      ? await supabase.from("product_variant_import_private").select("variant_id, seller_price_inr").in("variant_id", variantIds)
+      : { data: [] }
+    const priceByVariantId = new Map((privatePrices || []).map(row => [row.variant_id, row.seller_price_inr]))
+    return NextResponse.json({
+      variants: (variants || []).map(variant => ({
+        ...variant,
+        seller_price_inr: priceByVariantId.get(variant.id) ?? null,
+      })),
+    })
   } catch (error) {
     console.error("Seller variants list error:", error)
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })

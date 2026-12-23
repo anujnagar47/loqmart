@@ -38,6 +38,7 @@ export interface ProductListResult {
 }
 
 const SELLER_FIELDS = "id, business_name, swadeshi_rank, state_code, city"
+const PUBLIC_PRODUCT_FIELDS = "id, seller_id, category_id, name, slug, description, price, mrp, stock, unit, images, mode, approval_status, state_code, tags, specifications, rating, review_count, sold_count, is_featured, created_at, updated_at"
 
 /**
  * Builds ProductListParams from a Next.js server-component `searchParams`
@@ -92,7 +93,7 @@ export async function fetchProductsList(params: ProductListParams): Promise<Prod
   let query = supabase
     .from("products")
     // Planned counts avoid an exact full-result count on each filtered search request.
-    .select(`*, ${sellerSelect}, categories(id, name, slug)`, { count: "planned" })
+    .select(`${PUBLIC_PRODUCT_FIELDS}, ${sellerSelect}, categories(id, name, slug)`, { count: "planned" })
     .eq("approval_status", "approved")
 
   if (params.mode) query = query.eq("mode", params.mode)

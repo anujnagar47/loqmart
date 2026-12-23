@@ -155,7 +155,7 @@ export function VariantManager({ productId, productName, onClose }: VariantManag
                             {v.name} {v.is_default && <span className="text-[9px] font-black uppercase text-[#111827] ml-1">Default</span>}
                           </p>
                           <p className="text-[11px] text-[#111827]/45 mt-0.5">
-                            {v.price != null ? formatCurrency(v.price) : "Base price"} · Stock: {v.stock}
+                            {v.seller_price_inr != null ? formatCurrency(v.seller_price_inr) : v.price != null ? formatCurrency(v.price) : "Base price"} · Stock: {v.stock}
                             {v.sku && <> · SKU: {v.sku}</>}
                           </p>
                         </div>

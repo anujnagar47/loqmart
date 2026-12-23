@@ -156,7 +156,7 @@ export default function ProductPage() {
     )
   }
 
-  if (notFound || !product) {
+  if (notFound || !product || product.price == null) {
     return (
       <div className="min-h-screen bg-[#f8f5f0] flex items-center justify-center px-6">
         <div className="text-center max-w-sm">

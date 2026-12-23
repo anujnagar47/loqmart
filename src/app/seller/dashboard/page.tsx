@@ -877,7 +877,7 @@ export default function SellerDashboard() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr style={{ borderBottom: "1px solid rgba(0,0,0,0.05)" }}>
-                        {["Product","Price","Mode","Stock","Sales","Status","Actions"].map(h => (
+                        {["Product","Your Price","Mode","Stock","Sales","Status","Actions"].map(h => (
                           <th key={h} className="text-left px-5 py-3 text-[9.5px] font-black uppercase tracking-widest text-[#1a1c1c]/28 whitespace-nowrap">{h}</th>
                         ))}
                       </tr>
@@ -898,7 +898,7 @@ export default function SellerDashboard() {
                               <span className="font-bold text-[#1a1c1c] text-[12px] truncate max-w-[180px]">{p.name}</span>
                             </div>
                           </td>
-                          <td className="px-5 py-3 font-black text-[13px] text-[#1a1c1c]">{formatCurrency(p.price)}</td>
+                          <td className="px-5 py-3 font-black text-[13px] text-[#1a1c1c]">{p.seller_price_inr != null ? formatCurrency(p.seller_price_inr) : p.price != null ? formatCurrency(p.price) : "Price needed"}</td>
                           <td className="px-5 py-3">
                             <span className="text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full"
                               style={p.mode === "handmade"

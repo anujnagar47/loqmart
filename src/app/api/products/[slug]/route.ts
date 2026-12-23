@@ -14,7 +14,9 @@ export async function GET(
     const { data: product, error } = await supabase
       .from("products")
       .select(`
-        *,
+        id, seller_id, category_id, name, slug, description, price, mrp, stock,
+        unit, images, mode, approval_status, state_code, tags, specifications,
+        rating, review_count, sold_count, is_featured, created_at, updated_at,
         sellers(
           id, business_name, owner_name, description, logo_url,
           state_code, city, gstin, swadeshi_rank, swadeshi_score,
@@ -41,7 +43,7 @@ export async function GET(
     // Fetch variants (flat list — sort_order then name)
     const { data: variants } = await supabase
       .from("product_variants")
-      .select("*")
+      .select("id, product_id, name, sku, price, mrp, stock, image_url, is_default, sort_order, created_at, updated_at")
       .eq("product_id", product.id)
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true })

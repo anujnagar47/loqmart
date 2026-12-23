@@ -1,0 +1,45 @@
+{
+  "source": "JBS_Loqmart_Import_Pack/products.json",
+  "mode": "proposal only; no category rows are created or changed",
+  "existingCategorySnapshot": [
+    { "name": "Sports", "id": "bbbbbbbb-bbbb-bbbb-bbbb-000000000011", "mode": "machine_made" },
+    { "name": "Toys", "id": "bbbbbbbb-bbbb-bbbb-bbbb-000000000009", "mode": "handmade" },
+    { "name": "Accessories", "id": "bbbbbbbb-bbbb-bbbb-bbbb-000000000002", "mode": "handmade" },
+    { "name": "Solid Wood & Artisan Furniture", "id": "05657081-c15d-491c-88ca-9fa444ea86ce", "mode": "machine_made" }
+  ],
+  "proposals": [
+    { "source": "Designer Pool Tables (American style)", "target": "Sports", "products": 6, "reason": "Pool tables are primary billiards equipment." },
+    { "source": "Designer Pool Tables (Indian style)", "target": "Sports", "products": 10, "reason": "Pool tables are primary billiards equipment." },
+    { "source": "3-in-1 Tables", "target": "approval_queue", "products": 2, "reason": "Combines dining furniture and game equipment; a single existing category is not a clear fit." },
+    { "source": "Indian Pool Tables", "target": "Sports", "products": 10, "reason": "Pool tables are primary billiards equipment." },
+    { "source": "Regent / Mini Snooker Tables", "target": "Sports", "products": 5, "reason": "Snooker tables are primary billiards equipment." },
+    { "source": "Royal Snooker Tables", "target": "Sports", "products": 10, "reason": "Snooker tables are primary billiards equipment." },
+    { "source": "Foosball Tables", "target": "Sports", "products": 5, "reason": "Foosball tables are indoor sports equipment." },
+    { "source": "Table Tennis Tables", "target": "Sports", "products": 4, "reason": "Table tennis tables are sports equipment." },
+    { "source": "Carrom", "target": "Sports", "products": 2, "reason": "Carrom is indoor sports equipment; this also matches the machine-made category mode." },
+    { "source": "Chess, Ludo and Board Games", "target": "Sports", "products": 5, "reason": "These are JBS-manufactured tabletop games and Sports matches their machine-made category mode." },
+    { "source": "Shuffleboard", "target": "Sports", "products": 1, "reason": "Shuffleboard tables are indoor sports equipment." },
+    { "source": "Accessories > Chalks", "target": "Sports", "products": 5, "reason": "Billiards consumables; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Snooker Ball Sets", "target": "Sports", "products": 6, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Pool Ball Sets", "target": "Sports", "products": 4, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Pool Cloth", "target": "Sports", "products": 15, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Snooker Cloth", "target": "Sports", "products": 8, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Chalk Holders", "target": "Sports", "products": 6, "reason": "Billiards accessories; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Rests and Mouths", "target": "Sports", "products": 8, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Triangle Frames", "target": "Sports", "products": 5, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Table Pockets", "target": "Sports", "products": 9, "reason": "Billiards components; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Railing Sets", "target": "Sports", "products": 5, "reason": "Billiards components; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Cue Stands", "target": "Sports", "products": 2, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Brushes", "target": "Sports", "products": 4, "reason": "Billiards table-care equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Cushion Rubber", "target": "Sports", "products": 14, "reason": "Billiards components; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Table Care and Tools", "target": "Sports", "products": 11, "reason": "Billiards tools; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Cue Extensions", "target": "Sports", "products": 3, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Table Lights", "target": "Sports", "products": 5, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Hooks", "target": "Sports", "products": 2, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Ball Cases and Trays", "target": "Sports", "products": 4, "reason": "Billiards equipment; Sports has the machine-made category mode needed by this catalog." },
+    { "source": "Accessories > Cue Tips", "target": "Sports", "products": 12, "reason": "Billiards consumables; Sports has the machine-made category mode needed by this catalog." }
+  ],
+  "approvalQueue": [
+    "3-in-1 Tables"
+  ]
+}

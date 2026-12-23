@@ -5,7 +5,8 @@ import { Check, X, Search, RefreshCw, Star, Trash2, Plus } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 
 interface Product {
-  id: string; name: string; price: number; mode: string
+  id: string; name: string; price: number | null; seller_price_inr?: number | null; sku?: string | null
+  source_status?: string; internal_note?: string | null; mode: string
   state_code: string | null; approval_status: string; is_featured: boolean
   created_at: string; seller_id: string | null
 }
@@ -253,8 +254,13 @@ export default function ProductsPage() {
               <tr key={p.id} className="ag-table-row ag-row-in" style={{ borderBottom: "1px solid rgba(0,0,0,0.03)", animationDelay: `${i * 25}ms` }}>
                 <td className="px-5 py-3">
                   <span className="font-bold text-[#1a1c1c] text-[12px] truncate block max-w-[200px]">{p.name}</span>
+                  {(p.sku || p.source_status) && <span className="mt-1 block text-[9px] font-semibold text-[#4d4632]">{[p.sku, p.source_status].filter(Boolean).join(" · ")}</span>}
+                  {p.internal_note && <p className="mt-1 max-w-[240px] text-[10px] leading-4 text-[#8b4513]">Internal: {p.internal_note}</p>}
                 </td>
-                <td className="px-5 py-3 font-black text-[13px] text-[#1a1c1c]">{formatCurrency(p.price)}</td>
+                <td className="px-5 py-3 font-black text-[13px] text-[#1a1c1c]">
+                  <span>{p.price == null ? "Price needed" : formatCurrency(p.price)}</span>
+                  {p.seller_price_inr != null && <span className="mt-1 block text-[10px] font-semibold text-[#4d4632]">Seller: {formatCurrency(p.seller_price_inr)}</span>}
+                </td>
                 <td className="px-5 py-3">
                   <span className="text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full"
                     style={p.mode === "handmade"

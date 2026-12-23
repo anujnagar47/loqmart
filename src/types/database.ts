@@ -79,11 +79,13 @@ export interface State {
 export interface Product {
   id: string
   seller_id: string
-  category_id: string
+  category_id: string | null
   name: string
   slug: string
   description: string | null
-  price: number
+  price: number | null
+  /** Private seller-facing net price; never include in public product payloads. */
+  seller_price_inr?: number | null
   mrp: number | null
   stock: number
   unit: string
@@ -114,6 +116,8 @@ export interface ProductVariant {
   name: string
   sku: string | null
   price: number | null
+  /** Private seller-facing option price; never include in public product payloads. */
+  seller_price_inr?: number | null
   mrp: number | null
   stock: number
   image_url: string | null

@@ -50,9 +50,19 @@ export async function GET() {
 
     const { data: products } = await supabase
       .from("products")
-      .select("id, name, slug, price, stock, images, mode, rating, review_count, sold_count, approval_status, created_at")
+      .select("id, sku, name, slug, price, stock, images, mode, rating, review_count, sold_count, approval_status, created_at")
       .eq("seller_id", seller.id)
       .order("created_at", { ascending: false })
+
+    const productIds = (products || []).map(product => product.id)
+    const { data: privatePrices } = productIds.length
+      ? await supabase.from("product_import_private").select("product_id, seller_price_inr").in("product_id", productIds)
+      : { data: [] }
+    const productPriceById = new Map((privatePrices || []).map(row => [row.product_id, row.seller_price_inr]))
+    const productsWithSellerPrices = (products || []).map(product => ({
+      ...product,
+      seller_price_inr: productPriceById.get(product.id) ?? null,
+    }))
 
     // Use this seller's actual commission override when admins have set one,
     // falling back to the platform-wide global rate, and only defaulting to
@@ -113,7 +123,7 @@ export async function GET() {
         gatewayRate: `${paymentGatewayRate * 100}%`,
       },
       recentOrders: recentOrders || [],
-      products: products || [],
+      products: productsWithSellerPrices,
     })
   } catch (error) {
     console.error("Seller dashboard error:", error)
