@@ -82,6 +82,8 @@ function AuthPageContent({ role }: { role: "buyer" | "seller" }) {
 
   const destinationFor = (userRole?: string) => {
     if (userRole === "admin" || userRole === "sub_admin") return "/admin"
+    // Seller acquisition drafts resume at the form after authentication.
+    if (next === "/sellers#application") return next
     if (userRole === "seller" || role === "seller") return "/seller"
     if (role === "buyer" && (userRole ?? "buyer") === "buyer") return "/priority-invite"
     if (next) return next

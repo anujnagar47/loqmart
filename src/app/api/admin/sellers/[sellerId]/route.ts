@@ -24,11 +24,20 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ sel
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle()
-  const documents = await Promise.all((Array.isArray(approval?.documents) ? approval.documents : []).map(async (document: { doc_type?: string; file_url?: string }) => {
+  const dossier = Array.isArray(approval?.documents) ? approval.documents : []
+  const applicationDetails = dossier.find((document: { doc_type?: string }) => document.doc_type === "seller_application_details")?.data || null
+  const documents = await Promise.all(dossier.map(async (document: { doc_type?: string; file_url?: string; data?: unknown }) => {
     const path = document?.file_url
-    if (!seller?.user_id || typeof path !== "string" || !path.startsWith(`${seller.user_id}/kyc/`) || path.includes("..")) return null
-    const { data: signedFile } = await db.storage.from("seller-documents").createSignedUrl(path, 15 * 60)
-    return signedFile?.signedUrl ? { doc_type: document.doc_type || "seller_document", url: signedFile.signedUrl, name: path.split("/").pop() || "Seller document" } : null
+    if (!seller?.user_id || typeof path !== "string" || path.includes("..")) return null
+    if (path.startsWith(`${seller.user_id}/kyc/`)) {
+      const { data: signedFile } = await db.storage.from("seller-documents").createSignedUrl(path, 15 * 60)
+      return signedFile?.signedUrl ? { doc_type: document.doc_type || "seller_document", url: signedFile.signedUrl, name: path.split("/").pop() || "Seller document" } : null
+    }
+    if (path.startsWith(`${seller.user_id}/portfolio/`)) {
+      const { data: publicFile } = db.storage.from("product-images").getPublicUrl(path)
+      return publicFile?.publicUrl ? { doc_type: document.doc_type || "product_photo", url: publicFile.publicUrl, name: path.split("/").pop() || "Product photo" } : null
+    }
+    return null
   }))
 
   const totalRevenue = orders?.filter(o => o.payment_status === "paid").reduce((s, o) => s + (o.total || 0), 0) || 0
@@ -36,6 +45,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ sel
 
   return NextResponse.json({
     seller,
+    applicationDetails,
     stats: { totalRevenue, totalOrders: orders?.length || 0, activeProducts, totalProducts: products?.length || 0 },
     products: products?.slice(0, 10) || [],
     commission: commission || null,

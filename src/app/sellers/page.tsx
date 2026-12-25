@@ -3,12 +3,13 @@ import Image from "next/image"
 import type { Metadata } from "next"
 import { Package } from "lucide-react"
 import { LoqIcon } from "@/components/loq-icon"
+import { SellerAcquisitionPage } from "@/components/seller-acquisition-page"
 import { createServiceClient } from "@/lib/supabase/admin"
 import jbsCatalog from "../../../public/jbs-catalog-import.json"
 
 export const metadata: Metadata = {
-  title: "All Sellers | LoqMart",
-  description: "Browse artisans, small businesses and manufacturers selling on LoqMart.",
+  title: "Sell on LoqMart | Apply to Become a Seller",
+  description: "Bring your authentic Indian products, regional craftsmanship and unique collections to LoqMart. Apply to become a seller.",
 }
 
 export const revalidate = 300
@@ -62,7 +63,12 @@ async function fetchSellers(): Promise<SellerRow[]> {
       .order("total_orders", { ascending: false })
       .limit(60)
     if (error) { console.error("Sellers fetch error:", error); return [jbsDirectoryListing] }
-    return [...(data || []).map((row) => ({ ...row, catalogListing: false } as SellerRow)), jbsDirectoryListing]
+    const rows = data || []
+    const catalogAlreadyListed = rows.some((row) => row.id === jbsDirectoryListing.id)
+    return [
+      ...rows.map((row) => ({ ...row, catalogListing: false } as SellerRow)),
+      ...(catalogAlreadyListed ? [] : [jbsDirectoryListing]),
+    ]
   } catch (err) {
     console.error("Sellers fetch failed:", err)
     return [jbsDirectoryListing]
@@ -74,6 +80,8 @@ export default async function SellersPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SellerAcquisitionPage />
+      <section id="current-sellers" className="scroll-mt-16">
       <header className="border-b border-[#e8e4da] bg-white px-4 py-8 sm:px-6 md:py-10">
         <div className="mx-auto max-w-7xl">
           <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.12em] text-[#111827]">Meet the sellers</span>
@@ -127,6 +135,7 @@ export default async function SellersPage() {
           </div>
         )}
       </main>
+      </section>
     </div>
   )
 }

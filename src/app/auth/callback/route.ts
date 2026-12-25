@@ -35,7 +35,11 @@ export async function GET(request: Request) {
   }
 
   const role = existing?.role || (user.user_metadata?.role === "seller" ? "seller" : "buyer")
-  const destination = role === "admin" || role === "sub_admin" ? "/admin" : role === "seller" ? "/seller" : next
+  const destination = role === "admin" || role === "sub_admin"
+    ? "/admin"
+    : next === "/sellers#application"
+      ? next
+      : role === "seller" ? "/seller" : next
 
   return NextResponse.redirect(`${origin}${destination}`)
 }

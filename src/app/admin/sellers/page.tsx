@@ -25,6 +25,21 @@ interface SellerDetail {
   products: Array<{ id: string; name: string; approval_status: string; price: number; stock: number; sold_count: number }>
   commission?: CommissionSetting | null
   documents?: Array<{ doc_type: string; url: string; name: string }>
+  applicationDetails?: {
+    reference?: string
+    email?: string
+    phone?: string
+    whatsapp?: string | null
+    contact_method?: string
+    year_established?: string | null
+    website?: string | null
+    product_description?: string
+    product_count?: string | null
+    sourcing?: string
+    sells_online?: string
+    marketplace_links?: string | null
+    submitted_at?: string
+  } | null
 }
 
 const STATUS_BG: Record<string, { bg: string; text: string }> = {
@@ -462,9 +477,27 @@ export default function SellersPage() {
                                 </div>
                               </div>
 
+                              {d.applicationDetails && (
+                                <section className="mb-5 border border-[#E5E7EB] bg-white p-4">
+                                  <div className="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                      <p className="text-[9px] font-black uppercase tracking-widest text-[#111827]/45">Seller application</p>
+                                      {d.applicationDetails.reference && <p className="mt-1 font-mono text-[12px] font-bold text-[#111827]">{d.applicationDetails.reference}</p>}
+                                    </div>
+                                    {d.applicationDetails.submitted_at && <p className="text-[11px] text-[#4B5563]">Submitted {new Date(d.applicationDetails.submitted_at).toLocaleString("en-IN")}</p>}
+                                  </div>
+                                  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div><p className="text-[9px] font-black uppercase tracking-widest text-[#111827]/35">Applicant contact</p><p className="mt-1 text-[12px] text-[#111827]/70">{d.applicationDetails.email || "No email"}</p><p className="text-[12px] text-[#111827]/70">{d.applicationDetails.phone || "No mobile"}</p>{d.applicationDetails.whatsapp && <p className="text-[12px] text-[#111827]/70">WhatsApp: {d.applicationDetails.whatsapp}</p>}<p className="text-[11px] text-[#4B5563]">Preferred: {d.applicationDetails.contact_method || "Not provided"}</p></div>
+                                    <div><p className="text-[9px] font-black uppercase tracking-widest text-[#111827]/35">Business profile</p><p className="mt-1 text-[12px] text-[#111827]/70">Established: {d.applicationDetails.year_established || "Not provided"}</p><p className="text-[12px] text-[#111827]/70">Website: {d.applicationDetails.website || "Not provided"}</p><p className="text-[12px] text-[#111827]/70">Sells online: {d.applicationDetails.sells_online || "Not provided"}</p></div>
+                                    <div><p className="text-[9px] font-black uppercase tracking-widest text-[#111827]/35">Product information</p><p className="mt-1 text-[12px] text-[#111827]/70">Approx. products: {d.applicationDetails.product_count || "Not provided"}</p><p className="text-[12px] text-[#111827]/70">Sourcing: {d.applicationDetails.sourcing || "Not provided"}</p>{d.applicationDetails.marketplace_links && <p className="mt-1 break-words text-[11px] text-[#4B5563]">Links: {d.applicationDetails.marketplace_links}</p>}</div>
+                                  </div>
+                                  {d.applicationDetails.product_description && <div className="mt-4 border-t border-[#E5E7EB] pt-3"><p className="text-[9px] font-black uppercase tracking-widest text-[#111827]/35">Products</p><p className="mt-1 whitespace-pre-wrap text-[12px] leading-5 text-[#111827]/70">{d.applicationDetails.product_description}</p></div>}
+                                </section>
+                              )}
+
                               {Boolean(d.documents && d.documents.length > 0) && (
                                 <section className="mb-5">
-                                  <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-[#111827]/45">KYC documents</p>
+                                  <p className="mb-2 text-[9px] font-black uppercase tracking-widest text-[#111827]/45">Submitted documents and product photos</p>
                                   <div className="flex flex-wrap gap-2">
                                     {d.documents?.map((document: { doc_type: string; url: string; name: string }) => (
                                       <a key={`${document.doc_type}-${document.name}`} href={document.url} target="_blank" rel="noreferrer"

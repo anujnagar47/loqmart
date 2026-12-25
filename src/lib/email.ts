@@ -50,6 +50,10 @@ function emailShell(bodyHtml: string): string {
   `
 }
 
+export function escapeEmailHtml(value: string): string {
+  return value.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] || character)
+}
+
 export async function sendDiscountCodeEmail(to: string, code: string, description: string) {
   await sendEmail({
     to,
@@ -66,18 +70,20 @@ export async function sendDiscountCodeEmail(to: string, code: string, descriptio
 }
 
 export async function sendSellerApprovalEmail(to: string, businessName: string, approved: boolean, reason?: string) {
+  const safeBusinessName = escapeEmailHtml(businessName)
+  const safeReason = reason ? escapeEmailHtml(reason) : ""
   await sendEmail({
     to,
     subject: approved ? "Your LoqMart seller account is approved!" : "Update on your LoqMart seller application",
     html: emailShell(
       approved
         ? `
-          <p style="font-size: 15px;">Congratulations — <strong>${businessName}</strong> has been approved as a LoqMart seller.</p>
+          <p style="font-size: 15px;">Congratulations — <strong>${safeBusinessName}</strong> has been approved as a LoqMart seller.</p>
           <p style="font-size: 13px; color: #666;">You can now sign in and start listing products from your seller dashboard.</p>
         `
         : `
-          <p style="font-size: 15px;">Your seller application for <strong>${businessName}</strong> was not approved this time.</p>
-          ${reason ? `<p style="font-size: 13px; color: #666;">Reason: ${reason}</p>` : ""}
+          <p style="font-size: 15px;">Your seller application for <strong>${safeBusinessName}</strong> was not approved this time.</p>
+          ${safeReason ? `<p style="font-size: 13px; color: #666;">Reason: ${safeReason}</p>` : ""}
           <p style="font-size: 13px; color: #666;">You're welcome to update your details and re-apply.</p>
         `
     ),
