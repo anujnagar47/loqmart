@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Boxes, Building2, Check, ChevronLeft, ChevronRight, CircleHelp, FileCheck2, Globe2, HandHeart, MapPin, PackageCheck, ShieldCheck, Store, Truck, UsersRound } from "lucide-react"
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronLeft, ChevronRight, FileText, Globe2, ShieldCheck, Store, TrendingUp } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { FileUploadZone } from "@/components/ui/file-upload-zone"
 import { createClient } from "@/lib/supabase/client"
@@ -56,27 +56,21 @@ const emptyApplication: Application = {
 }
 
 const benefits = [
-  { icon: Globe2, title: "Reach more customers", text: "Introduce your products to customers beyond your local market." },
-  { icon: Store, title: "Showcase your brand", text: "Present your business and collections through a dedicated seller profile." },
-  { icon: HandHeart, title: "Support Indian craftsmanship", text: "Bring regional products and authentic creations to a wider audience." },
-  { icon: Boxes, title: "Manage your business", text: "Use seller tools to maintain your business information and product listings." },
-  { icon: UsersRound, title: "A focused marketplace", text: "Build your presence alongside businesses offering products made across India." },
+  { icon: Globe2, title: "Reach more customers" },
+  { icon: BadgeCheck, title: "Showcase authentic products" },
+  { icon: Store, title: "Build your brand" },
+  { icon: TrendingUp, title: "Grow your business" },
 ]
-const sellerTypes = [
-  { icon: HandHeart, title: "Independent artisans", text: "Makers bringing their own craft and practice to customers." },
-  { icon: Building2, title: "Handicraft manufacturers", text: "Workshops and production units making Indian craft goods." },
-  { icon: MapPin, title: "Regional businesses", text: "Businesses rooted in a place, tradition or regional product." },
-  { icon: Store, title: "Home and lifestyle brands", text: "Thoughtful products for everyday living and gifting." },
-  { icon: PackageCheck, title: "Textile and handloom", text: "Weavers, textile makers and apparel businesses." },
-  { icon: BadgeCheck, title: "Jewellery and accessories", text: "Independent labels and makers with distinctive collections." },
-  { icon: Globe2, title: "Authentic product brands", text: "Brands sharing products made or sourced in India." },
-  { icon: Truck, title: "Small and medium businesses", text: "Growing businesses ready to build their online presence." },
+const sellerCategories = [
+  { title: "Handicrafts", image: "/images/products/nehhdc-lp006.webp", alt: "Longpi black pottery from North East India" },
+  { title: "Handlooms & textiles", image: "/images/products/nehhdc-cr003.webp", alt: "Eri silk textile from North East India" },
+  { title: "Regional & traditional", image: "/images/products/nehhdc-kg006.webp", alt: "Kauna grass woven bag" },
+  { title: "Art, décor & lifestyle", image: "/images/products/nehhdc-bm030.webp", alt: "Handmade bamboo lamp shade" },
 ]
-const process = [
-  { icon: FileCheck2, title: "Register your business", text: "Share your contact details and a short introduction to your business." },
-  { icon: Building2, title: "Complete your profile", text: "Tell us about your products, categories and location. Add supporting information when relevant." },
-  { icon: ShieldCheck, title: "Verification and review", text: "The LoqMart team reviews the application and may contact you for more information." },
-  { icon: PackageCheck, title: "Start selling", text: "After approval, access your seller dashboard and manage your product listings." },
+const processSteps = [
+  { icon: FileText, title: "Apply to become a seller", text: "Tell us about your business." },
+  { icon: ShieldCheck, title: "Our team reviews your application", text: "We’ll follow up if we need more." },
+  { icon: Store, title: "Get started on LoqMart", text: "Set up your seller profile." },
 ]
 
 function Field({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) {
@@ -174,11 +168,68 @@ export function SellerAcquisitionPage() {
   }
 
   return <>
-    <section id="application" className="scroll-mt-20 bg-surface-container-low px-4 py-14 sm:px-6 md:py-20" aria-labelledby="application-title">
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-12">
-        <div className="lg:sticky lg:top-24 lg:self-start"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Seller application</p><h2 id="application-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">Tell us about your business.</h2><p className="mt-3 text-sm leading-6 text-on-surface-variant">Start with the basics. The LoqMart team will review your application and contact you if more information is needed.</p>
-          <ul className="mt-6 space-y-3 text-sm text-on-surface-variant"><li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />No identity or bank documents at this stage</li><li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Your application is reviewed before approval</li><li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Your seller account is linked to your LoqMart sign-in</li></ul>
-          <div className="mt-7 border-l-2 border-primary-container pl-4"><p className="text-xs leading-5 text-on-surface-variant">Questions before applying?</p><Link href="/contact" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-on-surface hover:underline">Contact the LoqMart team <ArrowUpRight className="h-3.5 w-3.5" /></Link></div>
+    <header className="sticky top-0 z-40 border-b border-outline-variant bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" aria-label="LoqMart home" className="inline-flex items-center">
+          <Image src="/loqmart-logo.png" alt="LoqMart" width={158} height={40} priority className="h-9 w-auto object-contain" />
+        </Link>
+        <a href="#application" className="inline-flex min-h-10 items-center justify-center gap-2 bg-primary-container px-4 text-sm font-bold text-on-primary-fixed transition-colors hover:brightness-95 sm:px-5">Start Selling <ArrowRight className="h-4 w-4" /></a>
+      </div>
+    </header>
+
+    <section className="bg-white px-4 py-8 sm:px-6 md:py-12 lg:py-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[.9fr_1.1fr] md:gap-12 lg:gap-16">
+        <div className="max-w-xl py-2 md:py-8">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Made across India</p>
+          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-on-surface sm:text-5xl lg:text-6xl">Bring Your Craft to the World.</h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-on-surface-variant sm:text-lg">Join LoqMart and showcase authentic Indian crafts, handlooms and regional products.</p>
+          <a href="#application" className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 bg-primary-container px-6 text-sm font-bold text-on-primary-fixed transition-colors hover:brightness-95">Become a Seller <ArrowRight className="h-4 w-4" /></a>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-low md:aspect-[1.15/1]">
+          <Image src="/images/state-heroes/RJ.webp" alt="An Indian craftsperson at work" fill priority sizes="(max-width: 767px) 100vw, 55vw" className="object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-surface-container-low px-4 py-12 sm:px-6 md:py-16" aria-labelledby="seller-benefits-title">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 max-w-xl"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Why LoqMart</p><h2 id="seller-benefits-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">Room to grow your business.</h2></div>
+        <ul className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(({ icon: Icon, title }) => <li key={title} className="flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center bg-white text-primary"><Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" /></span><span className="text-sm font-semibold text-on-surface">{title}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section className="bg-white px-4 py-12 sm:px-6 md:py-16" aria-labelledby="seller-categories-title">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-7"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">What you can sell</p><h2 id="seller-categories-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">A place for what you make.</h2></div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {sellerCategories.map((category) => <figure key={category.title} className="min-w-0"><div className="relative aspect-[4/3] overflow-hidden bg-surface-container-low"><Image src={category.image} alt={category.alt} fill sizes="(max-width: 767px) 50vw, 25vw" className="object-cover transition-transform duration-300 hover:scale-[1.03]" /></div><figcaption className="pt-3 text-sm font-semibold leading-5 text-on-surface">{category.title}</figcaption></figure>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-surface-container-low px-4 py-12 sm:px-6 md:py-16" aria-labelledby="selling-steps-title">
+      <div className="mx-auto max-w-7xl"><div className="mb-8 max-w-xl"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">How it works</p><h2 id="selling-steps-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">Three steps to get started.</h2></div>
+        <ol className="grid gap-8 border-t border-outline-variant pt-6 md:grid-cols-3 md:gap-10">
+          {processSteps.map(({ icon: Icon, title, text }, index) => <li key={title} className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center bg-white text-primary"><Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" /></span><div><p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Step 0{index + 1}</p><h3 className="mt-1 text-sm font-bold text-on-surface">{title}</h3><p className="mt-1 text-xs leading-5 text-on-surface-variant">{text}</p></div></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section className="bg-white px-4 py-12 sm:px-6 md:py-16" aria-labelledby="seller-cta-title">
+      <div className="mx-auto grid max-w-7xl overflow-hidden bg-on-surface md:grid-cols-2">
+        <div className="flex flex-col justify-center px-6 py-9 sm:px-10 md:px-12 lg:px-16"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary-container">For makers and businesses across India</p><h2 id="seller-cta-title" className="mt-3 max-w-lg text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">Your products deserve a wider audience.</h2><p className="mt-4 max-w-md text-sm leading-6 text-white/80">Showcase your collection on LoqMart.</p><a href="#application" className="mt-6 inline-flex min-h-11 w-fit items-center justify-center gap-2 bg-primary-container px-5 text-sm font-bold text-on-primary-fixed transition-colors hover:brightness-95">Start Selling <ArrowRight className="h-4 w-4" /></a></div>
+        <div className="relative min-h-[250px] md:min-h-[360px]"><Image src="/images/products/nehhdc-bm030.webp" alt="Handmade bamboo lamp shade" fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" /></div>
+      </div>
+    </section>
+
+    <section id="application" className="scroll-mt-16 bg-surface-container-low px-4 py-16 sm:px-6 md:py-20" aria-labelledby="application-title">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Seller application</p>
+          <h2 id="application-title" className="mt-2 text-3xl font-bold tracking-tight text-on-surface sm:text-4xl">Tell us about your business.</h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-on-surface-variant">A few details help our team understand your business and review your application.</p>
         </div>
 
         <div className="border border-outline-variant bg-white">
@@ -200,50 +251,5 @@ export function SellerAcquisitionPage() {
       </div>
     </section>
 
-    <section className="bg-surface-container-low px-4 pb-10 pt-20 sm:px-6 sm:pb-14 md:pt-24">
-      <div className="mx-auto grid max-w-7xl overflow-hidden border border-outline-variant bg-on-surface md:min-h-[560px] md:grid-cols-[1.02fr_.98fr]">
-        <div className="relative min-h-[330px] md:order-2 md:min-h-full">
-          <Image src="/images/state-heroes/RJ.webp" alt="A craftsperson working on a traditional Indian product" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-on-surface/70 via-on-surface/10 to-transparent" />
-          <p className="absolute bottom-5 left-5 right-5 text-xs font-semibold tracking-wide text-white sm:bottom-7 sm:left-7">Made across India. Shared with care.</p>
-        </div>
-        <div className="flex flex-col justify-center px-5 py-9 sm:px-9 md:order-1 md:px-12 lg:px-16">
-          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-primary-container">For makers and businesses across India</p>
-          <h1 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[3.15rem]">Bring your craft to a marketplace that values authenticity.</h1>
-          <p className="mt-5 max-w-lg text-sm leading-7 text-white/80 sm:text-base">Partner with LoqMart and introduce your authentic products, regional craftsmanship and unique collections to customers across India.</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#application" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary-container px-5 text-sm font-bold text-on-primary-fixed transition-colors hover:brightness-95">Start selling on LoqMart <ArrowRight className="h-4 w-4" /></a>
-            <a href="#how-it-works" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/65 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10">How it works <ArrowDown className="h-4 w-4" /></a>
-          </div>
-          <a href="#current-sellers" className="mt-5 inline-flex w-fit items-center gap-1 text-xs font-semibold text-white/80 underline decoration-white/40 underline-offset-4 hover:text-white">Explore current sellers <ArrowUpRight className="h-3.5 w-3.5" /></a>
-          <p className="mt-6 text-xs leading-5 text-white/70">For Indian artisans, manufacturers, regional businesses and product brands.</p>
-        </div>
-      </div>
-    </section>
-
-    <section className="bg-white px-4 py-14 sm:px-6 md:py-20" aria-labelledby="seller-benefits-title">
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Why LoqMart</p><h2 id="seller-benefits-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">Build your business presence with us.</h2><p className="mt-3 text-sm leading-6 text-on-surface-variant">A place to introduce your business, your products and the work behind them.</p></div>
-        <div className="mt-8 grid gap-px border border-outline-variant bg-outline-variant sm:grid-cols-2 lg:grid-cols-5">
-          {benefits.map(({ icon: Icon, title, text }) => <article key={title} className="bg-white p-5 sm:p-6"><Icon className="h-6 w-6 text-primary" strokeWidth={1.7} aria-hidden="true" /><h3 className="mt-4 text-sm font-bold text-on-surface">{title}</h3><p className="mt-2 text-sm leading-6 text-on-surface-variant">{text}</p></article>)}
-        </div>
-      </div>
-    </section>
-
-    <section className="bg-surface-container-low px-4 py-14 sm:px-6 md:py-20" aria-labelledby="seller-fit-title">
-      <div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Who can sell</p><h2 id="seller-fit-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">There’s room for many kinds of makers.</h2></div><p className="max-w-lg text-sm leading-6 text-on-surface-variant">We welcome businesses with distinctive products and a clear connection to the work they offer.</p></div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{sellerTypes.map(({ icon: Icon, title, text }) => <article key={title} className="border border-outline-variant bg-white p-5 transition-colors hover:border-primary"><div className="flex h-10 w-10 items-center justify-center border border-outline-variant bg-surface-container-low"><Icon className="h-5 w-5 text-primary" strokeWidth={1.7} aria-hidden="true" /></div><h3 className="mt-4 text-sm font-bold text-on-surface">{title}</h3><p className="mt-2 text-sm leading-6 text-on-surface-variant">{text}</p></article>)}</div>
-      </div>
-    </section>
-
-    <section id="how-it-works" className="bg-white px-4 py-14 sm:px-6 md:py-20" aria-labelledby="selling-steps-title">
-      <div className="mx-auto max-w-7xl"><div className="max-w-2xl"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">How selling works</p><h2 id="selling-steps-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">A clear path from application to your store.</h2></div>
-        <ol className="mt-8 grid gap-4 md:grid-cols-4">{process.map(({ icon: Icon, title, text }, index) => <li key={title} className="relative border-t-2 border-primary-container bg-surface-container-low p-5 sm:p-6"><div className="flex items-center justify-between"><span className="text-xs font-bold tracking-widest text-on-surface-variant">STEP 0{index + 1}</span><Icon className="h-5 w-5 text-primary" strokeWidth={1.7} aria-hidden="true" /></div><h3 className="mt-6 text-base font-bold text-on-surface">{title}</h3><p className="mt-2 text-sm leading-6 text-on-surface-variant">{text}</p></li>)}</ol>
-      </div>
-    </section>
-
-    <section className="bg-white px-4 py-12 sm:px-6 md:py-16" aria-labelledby="seller-trust-title">
-      <div className="mx-auto grid max-w-7xl gap-8 border-y border-outline-variant py-8 md:grid-cols-[.7fr_1.3fr] md:items-center md:py-10"><div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Built on care and clarity</p><h2 id="seller-trust-title" className="mt-2 text-2xl font-bold tracking-tight text-on-surface">A considered seller review.</h2></div><div className="grid gap-5 sm:grid-cols-3">{[{ icon: ShieldCheck, title: "Seller verification", text: "Applications are reviewed before a seller is approved." }, { icon: BadgeCheck, title: "Authentic product focus", text: "We’re interested in the story and source behind each collection." }, { icon: CircleHelp, title: "Support when needed", text: "The LoqMart team can contact you about your application." }].map(({ icon: Icon, title, text }) => <div key={title} className="flex gap-3"><Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={1.7} /><div><h3 className="text-sm font-bold text-on-surface">{title}</h3><p className="mt-1 text-xs leading-5 text-on-surface-variant">{text}</p></div></div>)}</div></div>
-    </section>
   </>
 }
