@@ -11,6 +11,22 @@ const STATIC_ROUTES = [
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map(route => ({
+    url: `${BASE_URL}/${route}`,
+    changeFrequency: route === "" ? "daily" : "weekly",
+    priority: route === "" ? 1 : 0.7,
+  }))
+
+  const stateStoryEntries: MetadataRoute.Sitemap = STATE_STORIES.map((story) => ({
+    url: `${BASE_URL}/blog/states/${story.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.65,
+  }))
+
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return [...staticEntries, ...stateStoryEntries]
+  }
+
   const supabase = createServiceClient()
 
   const [products, categories, blogPosts, sellers] = await Promise.all([
@@ -19,12 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from("blog_posts").select("slug, updated_at").eq("is_published", true),
     supabase.from("sellers").select("id, updated_at").eq("approval_status", "approved").limit(1000),
   ])
-
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map(route => ({
-    url: `${BASE_URL}/${route}`,
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1 : 0.7,
-  }))
 
   const productEntries: MetadataRoute.Sitemap = (products.data || []).map(p => ({
     url: `${BASE_URL}/product/${p.slug}`,
@@ -51,12 +61,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: s.updated_at || undefined,
     changeFrequency: "weekly",
     priority: 0.5,
-  }))
-
-  const stateStoryEntries: MetadataRoute.Sitemap = STATE_STORIES.map((story) => ({
-    url: `${BASE_URL}/blog/states/${story.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.65,
   }))
 
   return [...staticEntries, ...productEntries, ...categoryEntries, ...blogEntries, ...sellerEntries, ...stateStoryEntries]
