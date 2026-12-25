@@ -55,6 +55,7 @@ export function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const noLayout =
     pathname?.startsWith("/admin") ||
+    pathname === "/sellers" ||
     pathname?.startsWith("/seller/dashboard")
 
   if (noLayout) {
